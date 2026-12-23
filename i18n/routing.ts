@@ -1,9 +1,7 @@
 import { defineRouting } from "next-intl/routing";
 
 export const routing = defineRouting({
-  // A list of all locales that are supported
-  locales: ["en", "he"],
-
-  // Used when no locale matches
+  // The product is Hebrew only for now. Add a locale here together with its translations.
+  locales: ["he"],
   defaultLocale: "he",
 });

@@ -1,65 +1,110 @@
 "use server";
-import { z } from "zod";
 import { revalidatePath } from "next/cache";
-import { auth } from "@/auth";
+import { z } from "zod";
+import { candidateFormSchema, zCandidateStatus } from "@/lib/schema";
+import { photoFormat } from "@/lib/photoFormat";
+import { getCurrentUser } from "@/lib/dal/session/getCurrentUser.dal";
 import { createCandidate } from "@/lib/dal/candidates/createCandidate.dal";
 import { updateCandidate } from "@/lib/dal/candidates/updateCandidate.dal";
+import { patchCandidate } from "@/lib/dal/candidates/patchCandidate.dal";
+import { deleteCandidate } from "@/lib/dal/candidates/deleteCandidate.dal";
+import { findDuplicateCandidate } from "@/lib/dal/candidates/findDuplicateCandidate.dal";
+import { addPhoto } from "@/lib/dal/photos/addPhoto.dal";
+import { deletePhoto } from "@/lib/dal/photos/deletePhoto.dal";
+import { recordAudit } from "@/lib/dal/audit/recordAudit.dal";
+import { toError } from "./result";
+import type { ActionResult } from "./result";
 
-const createSchema = z.object({
-  firstName: z.string().min(2, "שדה חובה"),
-  lastName: z.string().min(2, "שדה חובה"),
-  gender: z.union([z.literal("male"), z.literal("female")]).optional(),
-  idNumber: z.string().optional(),
-  phone: z.string().optional(),
-  dateOfBirth: z.string().optional(),
-  sector: z.union([z.literal("chabad")]).default("chabad"),
-  status: z.union([z.literal("active"), z.literal("in_date"), z.literal("found_match"), z.literal("on_hold")]).default("active"),
+const idSchema = z.string().min(1).max(40);
+const patchSchema = z.object({
+  status: zCandidateStatus.optional(),
+  privateNotes: z.string().trim().max(5000).nullable().optional(),
+  networkVisible: z.boolean().optional(),
+  needsReview: z.boolean().optional(),
 });
 
-const updateSchema = createSchema.extend({
-  id: z.string().min(1),
-});
+export const saveCandidateAction = async (id: string | null, input: unknown): Promise<ActionResult> => {
+  const user = await getCurrentUser();
+  if (!user) return { error: "לא מורשה" };
 
-export const createCandidateAction = async (prevState: unknown, formData: FormData) => {
-  const session = await auth();
-  if (!session?.user?.id) return { error: "לא מורשה" };
-
-  const validated = createSchema.safeParse(Object.fromEntries(formData));
-  if (!validated.success) return { error: validated.error.flatten().fieldErrors };
-
+  const validated = candidateFormSchema.safeParse(input);
+  if (!validated.success) return { error: validated.error.issues[0].message };
   try {
-    const candidate = await createCandidate(session.user.id, {
-      ...validated.data,
-      gender: validated.data.gender ?? "female",
-      idNumber: validated.data.idNumber || crypto.randomUUID(),
-      phone: validated.data.phone ?? "",
-      dateOfBirth: validated.data.dateOfBirth ?? "",
-    });
-    revalidatePath("/candidates");
-    return { success: true, id: candidate.id };
+    const saved = id
+      ? await updateCandidate(user.id, id, validated.data)
+      : await createCandidate(user.id, validated.data);
+    await recordAudit(user.id, id ? "candidate_updated" : "candidate_created", saved.id);
+    revalidatePath("/", "layout");
+    return { success: true, id: saved.id };
   } catch (e) {
-    if (e instanceof Error && e.message === "CANDIDATE_ALREADY_EXISTS") {
-      return { error: { idNumber: ["מועמד עם תעודת זהות זו כבר קיים"] } };
-    }
-    return { error: "שגיאת שרת" };
+    return toError(e);
   }
 };
 
-export const updateCandidateAction = async (prevState: unknown, formData: FormData) => {
-  const session = await auth();
-  if (!session?.user?.id) return { error: "לא מורשה" };
+export const checkDuplicateAction = async (phone: string, exceptId?: string) => {
+  const user = await getCurrentUser();
+  if (!user || typeof phone !== "string" || phone.length > 30) return null;
+  return findDuplicateCandidate(user.id, phone, exceptId);
+};
 
-  const validated = updateSchema.safeParse(Object.fromEntries(formData));
-  if (!validated.success) return { error: validated.error.flatten().fieldErrors };
+export const patchCandidateAction = async (id: string, input: unknown): Promise<ActionResult> => {
+  const user = await getCurrentUser();
+  if (!user) return { error: "לא מורשה" };
 
-  const { id, ...data } = validated.data;
-
+  const validated = patchSchema.safeParse(input);
+  if (!validated.success || !idSchema.safeParse(id).success) return { error: "נתונים לא תקינים" };
   try {
-    await updateCandidate(id, data);
-    revalidatePath("/candidates");
-    revalidatePath(`/candidates/${id}`);
+    await patchCandidate(user.id, id, validated.data);
+    await recordAudit(user.id, "candidate_updated", id);
+    revalidatePath("/", "layout");
     return { success: true };
-  } catch {
-    return { error: "שגיאת שרת" };
+  } catch (e) {
+    return toError(e);
+  }
+};
+
+export const deleteCandidateAction = async (id: string): Promise<ActionResult> => {
+  const user = await getCurrentUser();
+  if (!user) return { error: "לא מורשה" };
+  if (!idSchema.safeParse(id).success) return { error: "נתונים לא תקינים" };
+  try {
+    await deleteCandidate(user.id, id);
+    await recordAudit(user.id, "candidate_deleted", id);
+    revalidatePath("/", "layout");
+    return { success: true };
+  } catch (e) {
+    return toError(e);
+  }
+};
+
+export const addPhotoAction = async (candidateId: string, formData: FormData): Promise<ActionResult> => {
+  const user = await getCurrentUser();
+  if (!user) return { error: "לא מורשה" };
+
+  const file = formData.get("photo");
+  if (!idSchema.safeParse(candidateId).success || !(file instanceof File) || file.size > 3_000_000)
+    return { error: "אפשר להעלות תמונה עד 3MB" };
+  const data = new Uint8Array(await file.arrayBuffer());
+  const format = photoFormat(data);
+  if (!format) return { error: "הקובץ הוא לא תמונה מסוג JPG, PNG או WEBP" };
+  try {
+    const photo = await addPhoto(user.id, candidateId, { data, format });
+    revalidatePath("/", "layout");
+    return { success: true, id: photo.id };
+  } catch (e) {
+    return toError(e);
+  }
+};
+
+export const deletePhotoAction = async (photoId: string): Promise<ActionResult> => {
+  const user = await getCurrentUser();
+  if (!user) return { error: "לא מורשה" };
+  if (!idSchema.safeParse(photoId).success) return { error: "נתונים לא תקינים" };
+  try {
+    await deletePhoto(user.id, photoId);
+    revalidatePath("/", "layout");
+    return { success: true };
+  } catch (e) {
+    return toError(e);
   }
 };

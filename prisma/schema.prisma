@@ -67,6 +67,12 @@ model User {
   bio                String?
   specializations    Sector[]
 
+  // Permissions. Only approved matchmakers can use the shared network.
+  role              UserRole  @default(matchmaker)
+  approvedAt        DateTime?
+  passwordChangedAt DateTime?
+  city              String?
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -75,6 +81,15 @@ model User {
   userCandidates UserCandidate[]
   matchesAsUserA Match[]         @relation("UserAMatches")
   matchesAsUserB Match[]         @relation("UserBMatches")
+
+  questionnaireLinks QuestionnaireLink[]
+  tasks              Task[]
+  notifications      Notification[]
+  auditLogs          AuditLog[]
+  matchEvents        MatchEvent[]
+  sentRequests       ShareRequest[]      @relation("ShareRequester")
+  receivedRequests   ShareRequest[]      @relation("ShareOwner")
+  passwordResets     PasswordReset[]
 }
 
 // ─── Domain Tables ──────────────────────────────────────────────────────────
@@ -85,28 +100,81 @@ model Candidate {
   lastName    String
   fullName    String?
   gender      Gender
-  idNumber    String          @unique
+  idNumber    String?         @unique // legacy, no longer collected
   phone       String
   dateOfBirth String
   sector      Sector          @default(chabad)
   status      CandidateStatus @default(active)
 
+  // Digits only, used to warn about duplicates. Not unique: a parent's phone may repeat.
+  phoneKey      String?
+  email         String?
+  city          String?
+  region        String?
+  heightCm      Int?
+  maritalStatus String?
+  childrenCount Int     @default(0)
+  isCohen       Boolean @default(false)
+  ethnicity     String?
+  languages     String?
+  education     String?
+  occupation    String?
+  style         String?
+  shlichut      String?
+  about         String?
+
+  fatherName       String?
+  fatherOccupation String?
+  motherName       String?
+  motherOccupation String?
+  siblings         String?
+
+  prefAgeMin    Int?
+  prefAgeMax    Int?
+  prefHeightMin Int?
+  prefHeightMax Int?
+  prefRegions   String[]
+  prefMarital   String[]
+  prefStyles    String[]
+  prefSectors   String[]
+  prefShlichut  String?
+  lookingFor    String?
+
+  privateNotes    String?
+  tags            String[]
+  networkVisible  Boolean   @default(false)
+  consentAt       DateTime?
+  source          String    @default("manual")
+  needsReview     Boolean   @default(false)
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  references         CandidateReference[]
+  questionnaireLinks QuestionnaireLink[]
+  tasks              Task[]
+  requestsForMe      ShareRequest[]       @relation("ShareTarget")
+  requestsOnBehalf   ShareRequest[]       @relation("ShareOnBehalf")
 
   userCandidates  UserCandidate[]
   candidateImages CandidateImage[]
   matchesAsA      Match[]          @relation("CandidateAMatches")
   matchesAsB      Match[]          @relation("CandidateBMatches")
+
+  @@index([phoneKey])
+  @@index([gender, status, networkVisible])
 }
 
 model CandidateImage {
   id          String    @id @default(cuid())
   candidateId String
   candidate   Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
-  url         String
+  url         String?   // legacy public blob url
+  data        Bytes?    // private: served only through /api/photos after an access check
   format      String    @default("image")
   uploadedAt  DateTime  @default(now())
+
+  @@index([candidateId])
 }
 
 model UserCandidate {
@@ -117,6 +185,7 @@ model UserCandidate {
   candidate   Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
 
   @@unique([userId, candidateId])
+  @@index([candidateId])
 }
 
 model Match {
@@ -126,14 +195,149 @@ model Match {
   userAId      String
   userBId      String
   status       MatchStatus @default(active)
+  stage        MatchStage  @default(idea)
+  score        Int?
+  closeReason  String?
+  closedAt     DateTime?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  candidateA Candidate @relation("CandidateAMatches", fields: [candidateAId], references: [id])
-  candidateB Candidate @relation("CandidateBMatches", fields: [candidateBId], references: [id])
-  userA      User      @relation("UserAMatches", fields: [userAId], references: [id])
-  userB      User      @relation("UserBMatches", fields: [userBId], references: [id])
+  // A is always the man's side, B the woman's side.
+  candidateA Candidate    @relation("CandidateAMatches", fields: [candidateAId], references: [id], onDelete: Cascade)
+  candidateB Candidate    @relation("CandidateBMatches", fields: [candidateBId], references: [id], onDelete: Cascade)
+  userA      User         @relation("UserAMatches", fields: [userAId], references: [id], onDelete: Cascade)
+  userB      User         @relation("UserBMatches", fields: [userBId], references: [id], onDelete: Cascade)
+  events     MatchEvent[]
+  tasks      Task[]
+
+  @@unique([candidateAId, candidateBId])
+  @@index([userAId, stage])
+  @@index([userBId, stage])
+}
+
+model MatchEvent {
+  id        String   @id @default(cuid())
+  matchId   String
+  userId    String?
+  kind      String // stage | note
+  text      String
+  createdAt DateTime @default(now())
+
+  match Match @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  user  User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([matchId, createdAt])
+}
+
+model CandidateReference {
+  id          String    @id @default(cuid())
+  candidateId String
+  name        String
+  phone       String?
+  relation    String?
+  candidate   Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+
+  @@index([candidateId])
+}
+
+model QuestionnaireLink {
+  id          String     @id @default(cuid())
+  token       String     @unique
+  userId      String
+  candidateId String?
+  label       String?
+  expiresAt   DateTime
+  openedAt    DateTime?
+  submittedAt DateTime?
+  createdAt   DateTime   @default(now())
+  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  candidate   Candidate? @relation(fields: [candidateId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+}
+
+model ShareRequest {
+  id           String        @id @default(cuid())
+  requesterId  String
+  ownerId      String
+  candidateId  String
+  onBehalfOfId String
+  message      String?
+  status       RequestStatus @default(pending)
+  createdAt    DateTime      @default(now())
+  answeredAt   DateTime?
+
+  requester  User      @relation("ShareRequester", fields: [requesterId], references: [id], onDelete: Cascade)
+  owner      User      @relation("ShareOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  candidate  Candidate @relation("ShareTarget", fields: [candidateId], references: [id], onDelete: Cascade)
+  onBehalfOf Candidate @relation("ShareOnBehalf", fields: [onBehalfOfId], references: [id], onDelete: Cascade)
+
+  @@unique([requesterId, candidateId, onBehalfOfId])
+  @@index([ownerId, status])
+}
+
+model Task {
+  id          String     @id @default(cuid())
+  userId      String
+  title       String
+  dueAt       DateTime?
+  doneAt      DateTime?
+  candidateId String?
+  matchId     String?
+  createdAt   DateTime   @default(now())
+  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  candidate   Candidate? @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  match       Match?     @relation(fields: [matchId], references: [id], onDelete: Cascade)
+
+  @@index([userId, doneAt, dueAt])
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  title     String
+  href      String
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt, createdAt])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String
+  action    String
+  entityId  String?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model PasswordReset {
+  id        String    @id @default(cuid())
+  tokenHash String    @unique
+  userId    String
+  expiresAt DateTime
+  usedAt    DateTime?
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model RateLimit {
+  key     String   @id
+  count   Int      @default(0)
+  resetAt DateTime
+}
+
+model ContactMessage {
+  id        String    @id @default(cuid())
+  name      String
+  contact   String
+  message   String
+  handledAt DateTime?
+  createdAt DateTime  @default(now())
 }
 
 // ─── Enums ──────────────────────────────────────────────────────────────────
@@ -145,10 +349,37 @@ enum Gender {
 
 enum Sector {
   chabad
+  national_religious
+  lithuanian
+  hasidic
+  sephardi
+  haredi
+  other
+}
+
+enum UserRole {
+  matchmaker
+  admin
+}
+
+enum MatchStage {
+  idea
+  offered
+  inquiries
+  dating
+  engaged
+  declined
+}
+
+enum RequestStatus {
+  pending
+  approved
+  declined
 }
 
 enum CandidateStatus {
   active
+  in_inquiry
   in_date
   found_match
   on_hold

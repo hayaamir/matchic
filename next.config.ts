@@ -2,18 +2,32 @@ import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   experimental: {
     serverActions: {
-      bodySizeLimit: "10mb",
+      // Vercel accepts request bodies of up to 4.5MB. Photos are shrunk in the browser first.
+      bodySizeLimit: "4mb",
     },
   },
-  images: {
-    remotePatterns: [
+  async redirects() {
+    return [
+      { source: "/en", destination: "/he", permanent: false },
+      { source: "/en/:path*", destination: "/he/:path*", permanent: false },
+    ];
+  },
+  async headers() {
+    return [
       {
-        protocol: "https",
-        hostname: "**",
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'" },
+          { key: "Referrer-Policy", value: "same-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        ],
       },
-    ],
+    ];
   },
 };
 

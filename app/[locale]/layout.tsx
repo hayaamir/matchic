@@ -1,58 +1,42 @@
-import type { Metadata } from "next";
-import { Heebo, Geist_Mono } from "next/font/google";
-import "./../globals.css";
-import { routing } from "@/i18n/routing";
-import { NextIntlClientProvider, hasLocale } from "next-intl";
+import type { Metadata, Viewport } from "next";
+import { Frank_Ruhl_Libre, Heebo } from "next/font/google";
 import { notFound } from "next/navigation";
+import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { Toaster } from "sonner";
-import { Header } from "@/components/header";
-import { SessionProvider } from "next-auth/react";
 
-const heebo = Heebo({
-  variable: "--font-heebo",
-  subsets: ["latin", "hebrew"],
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
-});
+import { routing } from "@/i18n/routing";
+import "./../globals.css";
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const heebo = Heebo({ variable: "--font-heebo", subsets: ["latin", "hebrew"] });
+const frank = Frank_Ruhl_Libre({ variable: "--font-frank", subsets: ["latin", "hebrew"] });
 
 export const metadata: Metadata = {
-  title: "Matchic",
-  description: "Matchic",
-  icons: {
-    icon: "/favicon.png",
-    apple: "/favicon.png",
-  },
+  title: { default: "Matchic | ניהול שידוכים לשדכניות", template: "%s | Matchic" },
+  description: "כל המשודכים, ההצעות והבירורים של השדכנית במקום אחד, מסודר ופרטי.",
+  icons: { icon: "/favicon.png", apple: "/favicon.png" },
 };
 
-export default async function RootLayout({
-  children,
-  params,
-}: Readonly<{
+export const viewport: Viewport = { themeColor: "#ffffff" };
+
+type Props = {
   children: React.ReactNode;
   params: Promise<{ locale: string }>;
-}>) {
+};
+
+const RootLayout = async ({ children, params }: Props) => {
   const { locale } = await params;
-  if (!hasLocale(routing.locales, locale)) {
-    notFound();
-  }
+  if (!hasLocale(routing.locales, locale)) notFound();
 
   return (
-    <html lang={locale} dir={locale === "he" ? "rtl" : "ltr"}>
-      <body className={`${heebo.variable} ${geistMono.variable}`}>
-        <SessionProvider>
-          <NextIntlClientProvider>
-            <Header />
-            <main>
-              <section>{children}</section>
-            </main>
-            <Toaster />
-          </NextIntlClientProvider>
-        </SessionProvider>
+    <html lang={locale} dir="rtl" className={`${heebo.variable} ${frank.variable}`}>
+      <body>
+        <NextIntlClientProvider>
+          {children}
+          <Toaster position="top-center" offset={76} mobileOffset={72} dir="rtl" richColors />
+        </NextIntlClientProvider>
       </body>
     </html>
   );
-}
+};
+
+export default RootLayout;

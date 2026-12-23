@@ -1,0 +1,155 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { ImagePlus, X } from "lucide-react";
+import { toast } from "sonner";
+
+import { Link } from "@/i18n/navigation";
+import { shrinkPhoto } from "@/lib/shrinkPhoto";
+import { markOpenedAction, submitQuestionnaireAction } from "@/lib/actions/questionnaires.actions";
+import { Ribbon } from "@/components/ui/Ribbon";
+import { useAction } from "@/components/ui/useAction";
+import { CheckField } from "./fields";
+import { sections } from "./sections";
+import { toFormValues } from "./types";
+import { useCandidateForm } from "./useCandidateForm";
+
+type QuestionnaireProps = { token: string; matchmaker: string };
+type Photo = { file: File; url: string };
+
+export const Questionnaire = ({ token, matchmaker }: QuestionnaireProps) => {
+  const draftKey = `matchic-q-${token}`;
+  const form = useCandidateForm("questionnaire", toFormValues());
+  const { isPending, run } = useAction();
+  const [step, setStep] = useState(0);
+  const [photos, setPhotos] = useState<Photo[]>([]);
+  const [done, setDone] = useState(false);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const isLast = step === sections.length;
+
+  // The draft lives in this tab only, so a refresh is safe and a shared computer stays clean.
+  useEffect(() => {
+    try {
+      const draft = sessionStorage.getItem(draftKey);
+      if (draft) form.reset({ ...toFormValues(), ...JSON.parse(draft), consent: false });
+    } catch {}
+    const subscription = form.watch((values) => {
+      try {
+        sessionStorage.setItem(draftKey, JSON.stringify(values));
+      } catch {}
+    });
+    return () => subscription.unsubscribe();
+  }, [draftKey, form]);
+
+  useEffect(() => {
+    void markOpenedAction(token).catch(() => {});
+  }, [token]);
+
+  const go = (next: number) => {
+    setStep(next);
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: 0 });
+      heading.current?.focus();
+    });
+  };
+
+  const next = async () => {
+    if (await form.trigger(sections[step].fields, { shouldFocus: true })) go(step + 1);
+  };
+
+  const addPhotos = async (files: FileList | null) => {
+    for (const file of Array.from(files ?? []).slice(0, 3 - photos.length)) {
+      try {
+        const small = await shrinkPhoto(file);
+        setPhotos((p) => (p.length < 3 ? [...p, { file: small, url: URL.createObjectURL(small) }] : p));
+      } catch {
+        toast.error("לא הצלחנו לקרוא את התמונה. נסו קובץ JPG או PNG");
+      }
+    }
+  };
+
+  const submit = form.handleSubmit(
+    (values) => {
+      const data = new FormData();
+      data.append("token", token);
+      data.append("answers", JSON.stringify(values));
+      photos.forEach((p) => data.append("photo", p.file));
+      run(() => submitQuestionnaireAction(data), () => {
+        try {
+          sessionStorage.removeItem(draftKey);
+        } catch {}
+        setDone(true);
+      });
+    },
+    (errors) => {
+      const broken = sections.findIndex((s) => s.fields.some((f) => errors[f]));
+      if (broken >= 0) go(broken);
+      toast.error("יש שדות שצריך לתקן");
+    }
+  );
+
+  if (done)
+    return (
+      <div role="status" className="flex flex-col items-center py-20 text-center">
+        <Ribbon className="w-40" />
+        <h1 className="mt-6 text-4xl">תודה, השאלון נשלח</h1>
+        <p className="mt-3 text-lg text-ink-soft">{matchmaker} תעבור עליו ותחזור אליכם. שיהיה בשעה טובה!</p>
+      </div>
+    );
+
+  const current = sections[step];
+  return (
+    <form
+      noValidate
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (isLast) void submit();
+        else void next();
+      }}
+    >
+      <p className="text-[15px] text-ink-soft">שלב {step + 1} מתוך {sections.length + 1}</p>
+      <progress value={step + 1} max={sections.length + 1} aria-label="התקדמות בשאלון" className="mt-2 mb-8 h-1.5 w-full overflow-hidden rounded-full [&::-moz-progress-bar]:bg-accent-deep [&::-webkit-progress-bar]:bg-accent-soft [&::-webkit-progress-value]:bg-accent-deep" />
+      <h1 ref={heading} tabIndex={-1} className="mb-2 text-4xl outline-none">{isLast ? "תמונות ושליחה" : current.title}</h1>
+      {step === 0 && <p className="mb-6 text-ink-soft">השאלון מגיע רק אל {matchmaker}. חובה למלא רק את השדות שמסומנים בכוכבית.</p>}
+      {!isLast && current.text && <p className="mb-6 text-ink-soft">{current.text}</p>}
+
+      <div className="mt-6">
+        {!isLast && <current.Body form={form} />}
+        {isLast && (
+          <div className="grid gap-8">
+            <div>
+              <p className="mb-3 text-ink-soft">עד 3 תמונות, לא חובה. רק השדכנית תראה אותן, וגם שדכנית נוספת אם תאושר היכרות.</p>
+              <div className="flex flex-wrap gap-3">
+                {photos.map((photo, i) => (
+                  <div key={photo.url} className="relative">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={photo.url} alt={`תמונה ${i + 1}`} className="size-28 rounded-2xl object-cover" />
+                    <button type="button" aria-label={`הסרת תמונה ${i + 1}`} onClick={() => { URL.revokeObjectURL(photo.url); setPhotos((p) => p.filter((x) => x !== photo)); }} className="absolute -end-2 -top-2 flex size-8 items-center justify-center rounded-full bg-ink text-white">
+                      <X size={16} aria-hidden="true" />
+                    </button>
+                  </div>
+                ))}
+                {photos.length < 3 && (
+                  <label className="flex size-28 cursor-pointer flex-col items-center justify-center gap-1 rounded-2xl border border-dashed border-accent text-sm text-accent-deep has-focus-visible:outline-2">
+                    <ImagePlus size={22} aria-hidden="true" /> הוספה
+                    <input type="file" accept="image/*" multiple className="sr-only" onChange={(e) => { void addPhotos(e.target.files); e.target.value = ""; }} />
+                  </label>
+                )}
+              </div>
+            </div>
+            <CheckField form={form} name="consent" label={`אני מעל גיל 18, והפרטים נמסרים בהסכמתי כדי ש${matchmaker} תחפש לי שידוך`} />
+            <p className="text-[15px] text-ink-soft">
+              כדי למצוא התאמה, {matchmaker} עשויה לשתף פרופיל עם שדכניות נוספות במערכת. פרטי הקשר נפתחים להן רק באישורה.
+              אפשר לבקש ממנה בכל עת לתקן או למחוק את הפרטים. <Link href="/privacy" target="_blank" className="link">מדיניות הפרטיות</Link>
+            </p>
+          </div>
+        )}
+      </div>
+
+      <div className="mt-10 flex gap-2">
+        <button className="btn-rose px-8 text-base" disabled={isPending}>{isPending ? "שולחים…" : isLast ? "שליחת השאלון" : "המשך"}</button>
+        {step > 0 && <button type="button" className="btn-quiet" onClick={() => go(step - 1)}>חזרה</button>}
+      </div>
+    </form>
+  );
+};

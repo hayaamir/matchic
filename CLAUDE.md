@@ -19,17 +19,21 @@ npx prisma migrate dev
 npx prisma studio
 ```
 
-There are no test commands configured in this project.
+```bash
+# Tests (vitest). Access tests need a local PostgreSQL, see tests/access.test.ts
+npm test
+npm run typecheck
+```
 
 ## Stack
 
 - **Next.js 15** (App Router, Turbopack) + **React 19**
 - **Prisma** — ORM + PostgreSQL database
 - **NextAuth v5** — authentication (Credentials provider, JWT strategy)
-- **next-intl** — i18n (Hebrew `he` default, English `en`)
-- **Tailwind CSS 4** + Shadcn-style UI components in `components/ui/`
+- **next-intl** — routing under `/he`. Hebrew only for now; `/en` redirects to `/he`
+- **Tailwind CSS 4** — brand tokens and shared utilities (`btn-primary`, `control`, `panel`) in `app/globals.css`, small components in `components/ui/`
 - **React Hook Form** + **Zod** — form validation
-- **Radix UI** primitives
+- **Vitest** — tests in `tests/`
 
 ## Architecture
 
@@ -45,20 +49,27 @@ Data access goes through Server Actions and DAL functions:
 - **`auth.ts`** — NextAuth config with Credentials provider + PrismaAdapter
 - **`auth.config.ts`** — Edge-safe config (no Prisma) used in middleware
 - **`middleware.ts`** — NextAuth + next-intl combined middleware; all routes are protected by default
-- In Server Actions: `const session = await auth(); if (!session?.user?.id) return { error: "..." }`
+- In Server Actions and pages: `const user = await getCurrentUser(); if (!user) return { error: "..." }`. It also rejects blocked users and sessions from before a password change, so never rely on `auth()` alone
+- `lib/dal/candidates/getCandidateAccess.dal.ts` is the single place that decides who may see a candidate (owner / full / preview)
 
 ### Routing
 
-All pages live under `app/[locale]/` for i18n. Locales: `he` (default, RTL) and `en`.
+All pages live under `app/[locale]/`. Signed-in pages are in the `(app)` group. Public paths are listed in `auth.config.ts`. Use `Link` from `@/i18n/navigation`.
 
 ### Data Model (prisma/schema.prisma)
 
-| Model | Key Fields |
+| Model | Purpose |
 |---|---|
-| `User` | `email` (unique), `password`, `firstName`, `lastName` |
-| `Candidate` | `firstName`, `lastName`, `gender`, `idNumber` (unique), `sector`, `status` |
-| `CandidateImage` | `candidateId`, `url`, `format` |
-| `UserCandidate` | Junction: `userId` ↔ `candidateId` |
+| `User` | matchmaker; `role`, `approvedAt` (opens the network), `isActive` |
+| `Candidate` | card, preferences (`pref*`), `privateNotes`, `networkVisible`, `needsReview` |
+| `CandidateImage` | private photo bytes, served only by `/api/photos/[photoId]` |
+| `UserCandidate` | ownership: `userId` ↔ `candidateId` |
+| `Match` / `MatchEvent` | proposal (A = man, B = woman), stage, shared log |
+| `QuestionnaireLink` | one-time public questionnaire |
+| `ShareRequest` | request between two matchmakers |
+| `Task`, `Notification`, `AuditLog`, `PasswordReset`, `RateLimit`, `ContactMessage` | supporting tables |
+
+Matching logic is pure and lives in `lib/matching.ts`.
 
 ### Validation
 
@@ -72,9 +83,9 @@ Keep both in sync when changing data shapes.
 
 Required in `.env.local`:
 ```
-NEXTAUTH_SECRET=
 DATABASE_URL=
 AUTH_SECRET=
+ADMIN_SETUP_CODE=   # 12+ characters, turns an account into admin from the settings page
 ```
 
 ---
@@ -199,20 +210,20 @@ Location: `lib/actions/[domain].actions.ts`
 "use server";                                  // always first line
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
-import { auth } from "@/auth";
+import { getCurrentUser } from "@/lib/dal/session/getCurrentUser.dal";
 import { createCandidate } from "@/lib/dal/candidates/createCandidate.dal";
 
 const createSchema = z.object({ ... });       // inline schema, not imported from lib/schema.ts
 
 export const createCandidateAction = async (prevState: unknown, formData: FormData) => {
-  const session = await auth();
-  if (!session?.user?.id) return { error: "לא מורשה" };   // auth check always first
+  const user = await getCurrentUser();
+  if (!user) return { error: "לא מורשה" };   // auth check always first
 
   const validated = createSchema.safeParse(Object.fromEntries(formData));
   if (!validated.success) return { error: validated.error.flatten().fieldErrors };
 
   try {
-    const candidate = await createCandidate(session.user.id, validated.data);
+    const candidate = await createCandidate(user.id, validated.data);
     revalidatePath("/candidates");
     return { success: true, id: candidate.id };
   } catch (e) {
@@ -260,7 +271,7 @@ if (!validated.success) return { error: validated.error.flatten().fieldErrors };
 
 **Auth guard** — early return, not exception:
 ```typescript
-if (!session?.user?.id) return { error: "לא מורשה" };
+if (!user) return { error: "לא מורשה" };
 ```
 
 ---
@@ -447,8 +458,3 @@ const [state, dispatch, isPending] = useActionState(createCandidateAction, null)
 - `type` over `interface` everywhere (except `.d.ts` augmentation)
 - `@/` alias exclusively
 - `export function cn(...)` in `lib/utils.ts` — intentional shadcn convention, don't touch
-
-**Known bugs in the codebase to fix when encountered:**
-- `export default function Login()` in `app/[locale]/login.tsx` — should be `const Login = () => {}; export default Login`
-- `const questionnaire = () => {}` — component name must be PascalCase: `const Questionnaire`
-- Any `z.enum(...)` in `.ts`/`.tsx` files — replace with `z.union([z.literal(...)])`

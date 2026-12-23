@@ -1,25 +1,19 @@
 import "server-only";
 import { prisma } from "@/lib/prisma";
-import type { Gender, Sector, CandidateStatus } from "@prisma/client";
+import type { CandidateFormData } from "@/lib/schema";
+import { candidateRow } from "@/lib/dal/candidates/candidateRow";
+import { ownsCandidate } from "@/lib/dal/candidates/ownsCandidate.dal";
 
-export async function updateCandidate(
-  id: string,
-  data: {
-    firstName: string;
-    lastName: string;
-    gender?: Gender;
-    idNumber?: string;
-    phone?: string;
-    dateOfBirth?: string;
-    sector?: Sector;
-    status?: CandidateStatus;
-  },
-) {
+export async function updateCandidate(userId: string, id: string, data: CandidateFormData) {
+  if (!(await ownsCandidate(userId, id))) throw new Error("NOT_FOUND");
   return prisma.candidate.update({
     where: { id },
     data: {
-      ...data,
-      fullName: `${data.firstName} ${data.lastName}`,
+      ...candidateRow(data),
+      privateNotes: data.privateNotes ?? null,
+      needsReview: false,
+      references: { deleteMany: {}, create: data.references },
     },
+    select: { id: true },
   });
 }
