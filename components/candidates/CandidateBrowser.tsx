@@ -5,10 +5,9 @@ import { Search, X } from "lucide-react";
 
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
-import { relativeDay } from "@/lib/dates";
+import { ageFrom, relativeDay } from "@/lib/dates";
 import { labelOf, maritalLabel, maritalOptions, regionOptions, sectorOptions, shlichutOptions, statusOptions, styleOptions } from "@/lib/labels";
 import type { Option } from "@/lib/labels";
-import { ageFrom } from "@/lib/schema";
 import type { CandidateStatus, Gender } from "@/lib/schema";
 import { Badge, StatusBadge } from "@/components/ui/Badge";
 import { Portrait } from "@/components/ui/Portrait";

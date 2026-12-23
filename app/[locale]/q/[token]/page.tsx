@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { openQuestionnaire } from "@/lib/dal/questionnaires/openQuestionnaire.dal";
 import { Questionnaire } from "@/components/CandidateForm/Questionnaire";
+import { Silk } from "@/components/ui/Silk";
 
 export const metadata: Metadata = {
   title: "שאלון היכרות",
@@ -23,9 +24,15 @@ const QuestionnairePage = async ({ params }: Props) => {
   const link = await openQuestionnaire(token);
 
   return (
-    <main className="mx-auto max-w-2xl px-5 py-8 sm:py-12">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/Matchic.png" alt="Matchic" width={120} height={40} className="mb-8" />
+    <>
+      <header className="relative isolate h-40 overflow-hidden bg-wine sm:h-52">
+        <Silk className="absolute inset-0 -z-10 size-full" thickness={0.24} />
+        <div className="mx-auto max-w-2xl px-5 pt-6">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo-light.png" alt="Matchic" width={120} height={40} />
+        </div>
+      </header>
+      <main className="mx-auto max-w-2xl px-5 py-8 sm:py-12">
       {link.state === "open" ? (
         <Questionnaire token={token} matchmaker={link.matchmaker} />
       ) : (
@@ -34,7 +41,8 @@ const QuestionnairePage = async ({ params }: Props) => {
           <p className="mt-3 text-ink-soft">{closed[link.state].text}</p>
         </div>
       )}
-    </main>
+      </main>
+    </>
   );
 };
 

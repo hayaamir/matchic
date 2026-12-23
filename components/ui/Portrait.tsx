@@ -12,7 +12,7 @@ export const Portrait = ({ name, gender, photoId, className }: PortraitProps) =>
     <span
       className={cn(
         "flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full font-display text-xl font-bold",
-        gender === "female" ? "bg-accent-tint text-accent-deep" : "bg-sage-soft text-sage",
+        gender === "female" ? "bg-accent-tint text-[#7d424a]" : "bg-sage-soft text-sage",
         className
       )}
     >

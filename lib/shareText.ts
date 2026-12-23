@@ -1,5 +1,5 @@
 import { labelOf, maritalLabel, sectorOptions, shlichutOptions, styleOptions } from "@/lib/labels";
-import { ageFrom } from "@/lib/schema";
+import { ageFrom } from "@/lib/dates";
 import type { Gender } from "@/lib/schema";
 
 type Shareable = {

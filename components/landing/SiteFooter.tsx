@@ -7,6 +7,7 @@ export const SiteFooter = () => {
         <span>© {new Date().getFullYear()} Matchic. כל הזכויות שמורות</span>
         <nav className="flex gap-6" aria-label="קישורי תחתית">
           <Link href="/privacy" className="hover:text-ink">פרטיות</Link>
+          <Link href="/accessibility" className="hover:text-ink">נגישות</Link>
           <Link href="/#contact" className="hover:text-ink">יצירת קשר</Link>
         </nav>
       </div>

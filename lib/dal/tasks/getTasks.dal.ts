@@ -19,4 +19,3 @@ export async function getTasks(userId: string, { openOnly = false } = {}) {
   });
 }
 
-export type TaskItem = Awaited<ReturnType<typeof getTasks>>[number];

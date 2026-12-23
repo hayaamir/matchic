@@ -1,124 +1,129 @@
-import { ArrowLeft, CalendarCheck, EyeOff, FileText, Lock } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 import { Link } from "@/i18n/navigation";
 import { getCurrentUser } from "@/lib/dal/session/getCurrentUser.dal";
 import { ContactForm } from "@/components/landing/ContactForm";
+import { Journey } from "@/components/landing/Journey";
+import { MatchGame } from "@/components/landing/MatchGame";
+import { PasteDemo } from "@/components/landing/PasteDemo";
+import { PrivacyReveal } from "@/components/landing/PrivacyReveal";
 import { SiteFooter } from "@/components/landing/SiteFooter";
-import { Badge } from "@/components/ui/Badge";
-import { Portrait } from "@/components/ui/Portrait";
-import { Ribbon } from "@/components/ui/Ribbon";
+import { Silk } from "@/components/ui/Silk";
 
-const steps = [
-  { title: "המשודך ממלא שאלון", text: "שולחים קישור אישי בוואטסאפ. התשובות נכנסות לבד לכרטיס מסודר, ואת רק עוברת ומאשרת." },
-  { title: "המערכת מציעה, את מחליטה", text: "כל הצעה מגיעה עם ציון והסבר: מה מתאים, מה פחות, ומה כדאי לברר לפני שמרימים טלפון." },
-  { title: "ההצעה מתקדמת מול העיניים", text: "מהרעיון, דרך הבירורים והפגישות, ועד מזל טוב. עם תזכורת לכל טלפון שהבטחת להחזיר." },
+const questions = [
+  { q: "אני לא טכנולוגית. אסתדר?", a: "אם את שולחת הודעות בוואטסאפ, כן. מדביקים כרטיס, והפרטים מסתדרים לבד. הכול בעברית, בכתב גדול, ועובד מהטלפון." },
+  { q: "מי יכול לראות את המשודכים שלי?", a: "רק את. כרטיס נכנס לרשת רק אם סימנת אותו, וגם אז שדכניות אחרות רואות גיל, אזור, סגנון ומגזר. שם, טלפון ותמונות נפתחים רק כשאישרת." },
+  { q: "המערכת מחליטה במקומי?", a: "היא מציעה ומסבירה למה, ואת מחליטה. אפשר לפתוח גם הצעה שהציון שלה נמוך, כי יש דברים שרק את יודעת על האנשים." },
+  { q: "ואם ארצה להפסיק?", a: "מורידים את כל המשודכים לקובץ אקסל ומוחקים את החשבון מההגדרות. המידע שלך נשאר שלך." },
+  { q: "יש לי כבר מאות כרטיסים. להקליד הכול?", a: "לא צריך. מדביקים כל כרטיס כמו שהוא והפרטים מסתדרים לבד, או לשלוח למשודכים קישור לשאלון שהם ממלאים בעצמם." },
 ];
 
 const Home = async () => {
   const user = await getCurrentUser();
+  const start = user ? { href: "/dashboard", label: "לאזור שלי" } : { href: "/login?mode=register", label: "פתיחת חשבון" };
 
   return (
     <div className="overflow-x-clip">
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-8">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/Matchic.png" alt="Matchic" width={132} height={44} />
-        <Link href={user ? "/dashboard" : "/login"} className="btn-line">
-          {user ? "לאזור שלי" : "כניסה"}
-        </Link>
-      </header>
+      <div className="relative isolate flex min-h-svh flex-col bg-wine text-cream">
+        <Silk className="absolute inset-x-0 bottom-0 -z-10 h-[52%] w-full lg:inset-y-0 lg:-left-[45%] lg:right-auto lg:h-full lg:w-[145%]" />
+        <header className="mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-5 sm:px-10">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo-light.png" alt="Matchic" width={144} height={48} />
+          <Link href={user ? "/dashboard" : "/login"} className="btn border border-cream/30 text-cream hover:bg-cream/10">
+            {user ? "לאזור שלי" : "כניסה"}
+          </Link>
+        </header>
+        <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-5 pt-6 pb-10 sm:px-10 lg:justify-end lg:pb-16">
+          <h1 className="text-[clamp(3.4rem,10vw,9rem)] leading-[0.92]">
+            <span className="block">הזיווג משמיים.</span>
+            <span className="block">הסדר אצלך.</span>
+          </h1>
+          <p className="mt-6 max-w-lg text-lg leading-relaxed text-cream/85 sm:text-xl">
+            המערכת לשדכניות: כל המשודכים, ההצעות והבירורים במקום אחד, עם התאמות מוסברות ושמירה על הפרטיות של כולם.
+          </p>
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <Link href={start.href} className="btn-cream px-7 text-base">
+              {start.label} <ArrowLeft size={18} aria-hidden="true" />
+            </Link>
+            <a href="#try" className="btn text-base text-cream hover:bg-cream/10">לשדך עכשיו, בלי הרשמה</a>
+          </div>
+        </div>
+      </div>
 
       <main>
-        <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-10 pb-20 sm:px-8 lg:grid-cols-[1.1fr_1fr] lg:pt-16 lg:pb-28">
-          <div>
-            <h1 className="text-[44px] leading-[1.05] sm:text-6xl lg:text-7xl">
-              <span className="block">את מכירה את האנשים.</span> אנחנו זוכרים את הפרטים.
-            </h1>
-            <p className="mt-6 max-w-xl text-lg text-ink-soft">
-              Matchic היא המחברת של השדכנית, רק חכמה יותר: כל המשודכים, ההצעות והבירורים במקום אחד, מסודר ופרטי.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link href={user ? "/dashboard" : "/login?mode=register"} className="btn-rose px-7 text-base">
-                {user ? "לאזור שלי" : "פתיחת חשבון"}
-                <ArrowLeft size={18} aria-hidden="true" />
-              </Link>
-              <a href="#how" className="btn-quiet">איך זה עובד</a>
+        <section id="try" className="scroll-mt-4 bg-accent-soft py-20 sm:py-28">
+          <div className="mx-auto max-w-6xl px-3 sm:px-8">
+            <div className="mx-auto mb-12 max-w-2xl px-2 text-center">
+              <h2 className="text-5xl sm:text-7xl">נו, מי עם מי?</h2>
+              <p className="mt-4 text-lg text-ink-soft">
+                שלוש בחורות, שלושה בחורים. האנשים מומצאים, אבל הציון וההסבר מגיעים ממנוע ההתאמות האמיתי.
+              </p>
             </div>
-          </div>
-
-          <figure className="relative mx-auto w-full max-w-md" aria-label="דוגמה להצעה במערכת">
-            <div className="flex items-start justify-between rounded-[28px] bg-accent-soft px-6 pt-12 pb-28 sm:px-10">
-              <figcaption className="sr-only">דוגמה: הצעה בין מענדל לשירה עם ציון התאמה</figcaption>
-              <div className="flex flex-col items-center gap-3">
-                <Portrait name="שירה" gender="female" className="size-24 text-4xl sm:size-28" />
-                <b className="font-display text-xl">שירה, 23</b>
-              </div>
-              <Ribbon className="mt-7 -mx-5 w-32 shrink sm:w-44" />
-              <div className="flex flex-col items-center gap-3">
-                <Portrait name="מענדל" gender="male" className="size-24 text-4xl sm:size-28" />
-                <b className="font-display text-xl">מענדל, 25</b>
-              </div>
-            </div>
-            <div className="relative mx-5 -mt-20 rounded-2xl border bg-white p-5 shadow-[0_18px_40px_-20px_rgb(150_82_90/0.35)]">
-              <div className="flex items-center justify-between">
-                <span className="font-display text-3xl font-bold">87% התאמה</span>
-                <Badge tone="amber">בבירורים</Badge>
-              </div>
-              <ul className="mt-3 space-y-1.5 text-[15px] text-ink-soft">
-                <li>שניהם רוצים שליחות</li>
-                <li>סגנון חסידי, פער של שנתיים</li>
-                <li className="text-accent-deep">לברר: אזור מגורים אחרי החתונה</li>
-              </ul>
-            </div>
-          </figure>
-        </section>
-
-        <section id="how" className="bg-paper py-20">
-          <div className="mx-auto max-w-6xl px-4 sm:px-8">
-            <h2 className="max-w-xl text-4xl sm:text-5xl">מהשאלון ועד לחופה</h2>
-            <ol className="mt-12 grid gap-10 md:grid-cols-3">
-              {steps.map((step, i) => (
-                <li key={step.title} className="border-t-2 border-accent pt-5">
-                  <span className="font-display text-lg text-accent-deep">{i + 1}</span>
-                  <h3 className="mt-1 text-xl font-bold">{step.title}</h3>
-                  <p className="mt-2 text-ink-soft">{step.text}</p>
-                </li>
-              ))}
-            </ol>
+            <MatchGame />
           </div>
         </section>
 
-        <section className="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-8 lg:grid-cols-2">
-          <div>
-            <h2 className="text-4xl sm:text-5xl">שיתוף בין שדכניות, בלי לחשוף אף אחד</h2>
-            <p className="mt-5 text-lg text-ink-soft">
-              לפעמים הצד השני נמצא אצל שדכנית אחרת. אפשר לחפש גם שם, ולראות רק גיל, אזור וסגנון. שם, טלפון ותמונה
-              נפתחים רק אחרי שהשדכנית השנייה אישרה.
-            </p>
+        <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+          <h2 className="max-w-3xl text-4xl sm:text-6xl">הכרטיס מהוואטסאפ מסתדר לבד</h2>
+          <p className="mt-4 mb-10 max-w-xl text-lg text-ink-soft">
+            לא מקלידים שוב. מדביקים את ההודעה, והפרטים נכנסים לשדות הנכונים. אפשר לנסות גם עם טקסט משלך: הוא נשאר בדפדפן ולא נשלח לשום מקום.
+          </p>
+          <PasteDemo />
+        </section>
+
+        <section className="bg-paper py-20 sm:py-28">
+          <div className="mx-auto max-w-6xl px-5 sm:px-8">
+            <h2 className="mb-14 text-center text-4xl sm:text-6xl">חוט אחד, מהרעיון עד החופה</h2>
+            <Journey />
           </div>
-          <ul className="grid gap-6 sm:grid-cols-2">
-            {[
-              { icon: EyeOff, title: "אנונימי עד אישור", text: "המשודכים שלך לא מופיעים בשום רשימה פתוחה." },
-              { icon: Lock, title: "התמונות נעולות", text: "אין קישור ציבורי. כל צפייה עוברת בדיקת הרשאה." },
-              { icon: FileText, title: "ההערות רק שלך", text: "מה שכתבת לעצמך לא עובר לאף שדכנית." },
-              { icon: CalendarCheck, title: "מעקב מלא", text: "רואים מי ביקש, מי אישר ומתי." },
-            ].map(({ icon: Icon, title, text }) => (
-              <li key={title}>
-                <Icon size={24} className="text-accent-deep" aria-hidden="true" />
-                <h3 className="mt-2 font-bold">{title}</h3>
-                <p className="text-ink-soft">{text}</p>
-              </li>
+        </section>
+
+        <section className="bg-wine py-20 text-cream sm:py-28">
+          <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-2">
+            <div>
+              <h2 className="text-4xl sm:text-6xl">שם של בחורה לא מסתובב סתם</h2>
+              <p className="mt-6 max-w-lg text-lg text-cream/85">
+                לפעמים הצד השני נמצא אצל שדכנית אחרת. מחפשים גם שם, ורואים פרופיל אנונימי. השם, הטלפון והתמונות נפתחים רק אחרי שהשדכנית שמכירה אותה אישרה.
+              </p>
+              <p className="mt-4 max-w-lg text-lg text-cream/85">
+                ההערות הפרטיות שלך לא עוברות לאף אחת, גם אחרי אישור.
+              </p>
+            </div>
+            <PrivacyReveal />
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-3xl px-5 py-20 sm:px-8 sm:py-28">
+          <h2 className="mb-8 text-4xl sm:text-6xl">מה ששואלות אותנו</h2>
+          <div className="divide-y border-y">
+            {questions.map(({ q, a }) => (
+              <details key={q} className="group py-5">
+                <summary className="flex list-none items-center justify-between gap-4 text-xl font-bold [&::-webkit-details-marker]:hidden">
+                  {q}
+                  <span aria-hidden="true" className="text-3xl leading-none font-normal text-accent-deep transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <p className="mt-3 max-w-2xl text-lg text-ink-soft">{a}</p>
+              </details>
             ))}
-          </ul>
+          </div>
         </section>
 
-        <section id="contact" className="mx-auto mb-20 max-w-6xl px-4 sm:px-8">
+        <section id="contact" className="mx-auto mb-20 max-w-6xl px-5 sm:px-8">
           <div className="grid gap-10 rounded-[28px] bg-accent-soft p-6 sm:p-12 lg:grid-cols-2">
             <div>
-              <h2 className="text-4xl">שאלה לפני שמתחילים?</h2>
-              <p className="mt-4 text-lg text-ink-soft">כתבי לנו כמה מילים ואיך נוח לך שנחזור אלייך.</p>
+              <h2 className="text-4xl sm:text-5xl">רוצה לשאול לפני?</h2>
+              <p className="mt-4 text-lg text-ink-soft">כתבי כמה מילים ואיך נוח לך שנחזור אלייך.</p>
             </div>
             <ContactForm />
           </div>
+        </section>
+
+        <section className="relative isolate overflow-hidden bg-wine px-5 py-28 text-center text-cream sm:py-40">
+          <Silk className="absolute inset-0 -z-10 size-full opacity-45" />
+          <h2 className="mx-auto max-w-4xl text-5xl sm:text-7xl">מישהו מחכה שתחשבי עליו</h2>
+          <Link href={start.href} className="btn-cream mt-9 px-8 text-lg">
+            {start.label} <ArrowLeft size={18} aria-hidden="true" />
+          </Link>
         </section>
       </main>
       <SiteFooter />

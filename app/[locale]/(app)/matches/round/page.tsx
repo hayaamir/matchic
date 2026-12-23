@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
 import { Link } from "@/i18n/navigation";
-import { ageFrom } from "@/lib/schema";
+import { ageFrom } from "@/lib/dates";
 import { getCurrentUser } from "@/lib/dal/session/getCurrentUser.dal";
 import { getMatchRound } from "@/lib/dal/matches/getMatchRound.dal";
 import { CreateMatchButton } from "@/components/matches/CreateMatchButton";
@@ -30,7 +30,7 @@ const RoundPage = async () => {
           <Link href="/candidates" className="btn-primary">למשודכים</Link>
         </EmptyState>
       ) : (
-        <ol className="grid gap-5 lg:grid-cols-2">
+        <ol className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           {pairs.map(({ man, woman, result }) => (
             <li key={man.id} className="panel flex flex-col">
               <div className="flex items-start justify-between">

@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
 import { getCurrentUser } from "@/lib/dal/session/getCurrentUser.dal";
 import { countUnread } from "@/lib/dal/notifications/countUnread.dal";
 import { AppHeader } from "@/components/shell/AppHeader";
+
+export const metadata: Metadata = { robots: { index: false } };
 
 const AppLayout = async ({ children }: { children: React.ReactNode }) => {
   const user = await getCurrentUser();

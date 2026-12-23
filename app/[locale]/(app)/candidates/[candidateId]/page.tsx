@@ -3,7 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { Pencil } from "lucide-react";
 
 import { Link } from "@/i18n/navigation";
-import { ageFrom } from "@/lib/schema";
+import { ageFrom } from "@/lib/dates";
 import { shareText } from "@/lib/shareText";
 import { getCurrentUser } from "@/lib/dal/session/getCurrentUser.dal";
 import { getCandidate } from "@/lib/dal/candidates/getCandidate.dal";
@@ -71,7 +71,7 @@ const CandidatePage = async ({ params }: Props) => {
         </div>
       )}
 
-      <div className="grid gap-10 lg:grid-cols-[1fr_20rem]">
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_20rem]">
         <div className="grid content-start gap-9">
           <PhotoGallery candidateId={candidate.id} photoIds={candidate.candidateImages.map((i) => i.id)} name={candidate.firstName} editable={isOwner} />
           <ProfileDetails candidate={candidate} />

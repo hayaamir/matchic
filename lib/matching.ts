@@ -1,4 +1,4 @@
-import { ageFrom } from "@/lib/schema";
+import { ageFrom } from "@/lib/dates";
 import type { Gender } from "@/lib/schema";
 
 export type MatchProfile = {

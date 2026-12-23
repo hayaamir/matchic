@@ -12,4 +12,3 @@ export async function getCandidates(userId: string) {
   });
 }
 
-export type CandidateListItem = Awaited<ReturnType<typeof getCandidates>>[number];

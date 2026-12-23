@@ -13,6 +13,7 @@ export async function createShareRequest(
     where: {
       id: data.candidateId,
       networkVisible: true,
+      needsReview: false,
       status: "active",
       userCandidates: { none: { userId: requesterId } },
     },

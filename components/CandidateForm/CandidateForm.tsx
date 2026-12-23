@@ -64,7 +64,7 @@ export const CandidateForm = ({ candidate }: CandidateFormProps) => {
       )}
 
       {sections.map(({ id, title, text, Body }) => (
-        <section key={id} aria-labelledby={`s-${id}`} className="grid gap-5 border-t py-9 first-of-type:border-0 first-of-type:pt-0 lg:grid-cols-[14rem_1fr] lg:gap-10">
+        <section key={id} aria-labelledby={`s-${id}`} className="grid grid-cols-1 gap-5 border-t py-9 first-of-type:border-0 first-of-type:pt-0 lg:grid-cols-[14rem_1fr] lg:gap-10">
           <div>
             <h2 id={`s-${id}`} className="text-2xl">{title}</h2>
             {text && <p className="mt-1 text-[15px] text-ink-soft">{text}</p>}
@@ -81,7 +81,7 @@ export const CandidateForm = ({ candidate }: CandidateFormProps) => {
         </section>
       ))}
 
-      <section aria-labelledby="s-internal" className="grid gap-5 border-t py-9 lg:grid-cols-[14rem_1fr] lg:gap-10">
+      <section aria-labelledby="s-internal" className="grid grid-cols-1 gap-5 border-t py-9 lg:grid-cols-[14rem_1fr] lg:gap-10">
         <div>
           <h2 id="s-internal" className="text-2xl">רק בשבילך</h2>
           <p className="mt-1 text-[15px] text-ink-soft">המשודך ושדכניות אחרות לא רואים את ההערות והתגיות.</p>

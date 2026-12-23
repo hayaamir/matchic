@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { ageFrom, isRealDate } from "@/lib/dates";
 
 export const zGender = z.union([z.literal("male"), z.literal("female")]);
 
@@ -76,20 +77,6 @@ const optionalInt = (min: number, max: number, message: string) =>
 
 const optionalChoice = <T extends z.ZodType>(schema: T) =>
   z.preprocess((v) => (v === "" || v === null ? undefined : v), schema.optional());
-
-export const isRealDate = (value: string) => {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
-  const date = new Date(`${value}T00:00:00Z`);
-  return !isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
-};
-
-export const ageFrom = (dateOfBirth: string | null | undefined, now = new Date()) => {
-  if (!dateOfBirth || !isRealDate(dateOfBirth)) return null;
-  const [y, m, d] = dateOfBirth.split("-").map(Number);
-  const beforeBirthday =
-    now.getMonth() + 1 < m || (now.getMonth() + 1 === m && now.getDate() < d);
-  return now.getFullYear() - y - (beforeBirthday ? 1 : 0);
-};
 
 export const zReference = z.object({
   name: z.string().trim().min(2, "שם איש הקשר חסר").max(80),
@@ -197,7 +184,6 @@ export const zPassword = z
 
 export type CandidateProfile = z.infer<typeof zCandidateProfile>;
 export type CandidateFormData = z.infer<typeof candidateFormSchema>;
-export type CandidateFormInput = z.input<typeof candidateFormSchema>;
 export type QuestionnaireData = z.infer<typeof questionnaireFormSchema>;
 export type CandidateStatus = z.infer<typeof zCandidateStatus>;
 export type MatchStage = z.infer<typeof zMatchStage>;

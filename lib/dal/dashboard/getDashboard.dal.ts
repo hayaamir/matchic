@@ -1,6 +1,6 @@
 import "server-only";
 import { prisma } from "@/lib/prisma";
-import { ageFrom } from "@/lib/schema";
+import { ageFrom } from "@/lib/dates";
 import type { MatchStage } from "@/lib/schema";
 
 const ageGroups = [

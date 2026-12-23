@@ -69,7 +69,8 @@ export const AuthForm = ({ initialMode }: AuthFormProps) => {
       </div>
       <h1 className="text-4xl">{isRegister ? "נעים להכיר" : "ברוכה השבה"}</h1>
 
-      <form onSubmit={submit} noValidate className="mt-7 grid gap-4">
+      {/* method="post": a click before the page finished loading must not put the password in the address bar. */}
+      <form method="post" onSubmit={submit} noValidate className="mt-7 grid gap-4">
         {isRegister && (
           <>
             <div className="grid grid-cols-2 gap-3">

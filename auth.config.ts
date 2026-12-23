@@ -1,6 +1,6 @@
 import type { NextAuthConfig } from "next-auth";
 
-const publicPages = ["", "/login", "/privacy", "/q", "/reset"];
+const publicPages = ["", "/login", "/privacy", "/accessibility", "/q", "/reset"];
 
 export const isPublicPath = (pathname: string) => {
   if (pathname.startsWith("/api/auth/")) return true;

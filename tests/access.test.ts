@@ -22,6 +22,7 @@ const { deletePhoto } = await import("@/lib/dal/photos/deletePhoto.dal");
 const { searchNetwork } = await import("@/lib/dal/network/searchNetwork.dal");
 const { createShareRequest } = await import("@/lib/dal/network/createShareRequest.dal");
 const { answerShareRequest } = await import("@/lib/dal/network/answerShareRequest.dal");
+const { revokeShareRequest } = await import("@/lib/dal/network/revokeShareRequest.dal");
 const { getShareRequests } = await import("@/lib/dal/network/getShareRequests.dal");
 const { createMatch } = await import("@/lib/dal/matches/createMatch.dal");
 const { getMatch } = await import("@/lib/dal/matches/getMatch.dal");
@@ -119,6 +120,14 @@ describe("the network", () => {
     expect((await getCandidate(ann, shira))!.status).toBe("in_date");
     await moveMatch(ann, matchId, "declined", "אין כימיה");
     expect((await getCandidate(ann, shira))!.status).toBe("active");
+
+    // Closing the access works for both sides at once, and only they can do it.
+    await expect(revokeShareRequest(carol, incoming[0].id)).rejects.toThrow("NOT_FOUND");
+    await revokeShareRequest(ann, incoming[0].id);
+    expect(await getCandidate(bella, shira)).toBeNull();
+    expect(await getCandidate(ann, mendel)).toBeNull();
+    expect(await getPhoto(bella, shiraPhoto)).toBeNull();
+    await expect(revokeShareRequest(ann, incoming[0].id)).rejects.toThrow("NOT_FOUND");
   });
 });
 
