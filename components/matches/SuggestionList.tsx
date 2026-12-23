@@ -7,7 +7,7 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { labelOf, maritalLabel, styleOptions } from "@/lib/labels";
 import { combineScore, criterionLabels, defaultWeights } from "@/lib/matching";
 import type { Criterion, MatchResult } from "@/lib/matching";
-import { ageFrom } from "@/lib/schema";
+import { ageFrom } from "@/lib/dates";
 import type { Gender } from "@/lib/schema";
 import { createMatchAction } from "@/lib/actions/matches.actions";
 import { MatchReasons } from "@/components/matches/MatchReasons";

@@ -1,6 +1,6 @@
 import "server-only";
 import { prisma } from "@/lib/prisma";
-import { ageFrom } from "@/lib/schema";
+import { ageFrom } from "@/lib/dates";
 import { scoreMatch } from "@/lib/matching";
 import { matchProfileSelect } from "@/lib/dal/matches/matchProfileSelect";
 

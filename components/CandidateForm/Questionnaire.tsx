@@ -78,6 +78,7 @@ export const Questionnaire = ({ token, matchmaker }: QuestionnaireProps) => {
         try {
           sessionStorage.removeItem(draftKey);
         } catch {}
+        toast.dismiss();
         setDone(true);
       });
     },
@@ -100,6 +101,7 @@ export const Questionnaire = ({ token, matchmaker }: QuestionnaireProps) => {
   const current = sections[step];
   return (
     <form
+      method="post"
       noValidate
       onSubmit={(e) => {
         e.preventDefault();

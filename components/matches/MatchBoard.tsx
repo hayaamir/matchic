@@ -1,7 +1,6 @@
 import { Link } from "@/i18n/navigation";
-import { relativeDay } from "@/lib/dates";
+import { ageFrom, relativeDay } from "@/lib/dates";
 import { stageOptions } from "@/lib/labels";
-import { ageFrom } from "@/lib/schema";
 import type { MatchListItem } from "@/lib/dal/matches/getMatches.dal";
 import { MatchRow } from "@/components/matches/MatchRow";
 import { Portrait } from "@/components/ui/Portrait";

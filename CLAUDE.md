@@ -79,6 +79,14 @@ Two parallel validation layers:
 
 Keep both in sync when changing data shapes.
 
+### Look and feel
+
+The ribbon of the logo runs through the whole product. `components/ui/Silk.tsx` draws it as live satin with WebGL (shader in `silkShader.ts`) on wine backgrounds (`bg-wine text-cream`, `btn-cream`). It pauses off screen and stands still for visitors who prefer reduced motion. `/logo-light.png` is for dark backgrounds, `/Matchic.png` for light ones. The landing demos (`components/landing/`) run the real `lib/matching.ts` and `lib/parseResume.ts` in the browser, so keep both free of server code.
+
+### Security headers
+
+`middleware.ts` sets a Content-Security-Policy with a new nonce on every request, so pages must be rendered per request (the root layout calls `connection()`). Do not add inline scripts or outside script hosts. The other headers are in `next.config.ts`.
+
 ## Environment Variables
 
 Required in `.env.local`:
@@ -209,9 +217,9 @@ Location: `lib/actions/[domain].actions.ts`
 ```typescript
 "use server";                                  // always first line
 import { z } from "zod";
-import { revalidatePath } from "next/cache";
 import { getCurrentUser } from "@/lib/dal/session/getCurrentUser.dal";
 import { createCandidate } from "@/lib/dal/candidates/createCandidate.dal";
+import { attemptChange } from "./result";
 
 const createSchema = z.object({ ... });       // inline schema, not imported from lib/schema.ts
 
@@ -222,16 +230,10 @@ export const createCandidateAction = async (prevState: unknown, formData: FormDa
   const validated = createSchema.safeParse(Object.fromEntries(formData));
   if (!validated.success) return { error: validated.error.flatten().fieldErrors };
 
-  try {
+  return attemptChange(async () => {
     const candidate = await createCandidate(user.id, validated.data);
-    revalidatePath("/candidates");
-    return { success: true, id: candidate.id };
-  } catch (e) {
-    if (e instanceof Error && e.message === "CANDIDATE_ALREADY_EXISTS") {
-      return { error: { idNumber: ["מועמד עם תעודת זהות זו כבר קיים"] } };
-    }
-    return { error: "שגיאת שרת" };
-  }
+    return { id: candidate.id };
+  });
 };
 ```
 
@@ -239,9 +241,9 @@ export const createCandidateAction = async (prevState: unknown, formData: FormDa
 - `"use server"` is always the first line
 - Auth check before everything else, return early if not authenticated
 - Validate with `safeParse`, never `parse`
-- Catch DAL errors by checking `e instanceof Error && e.message === "CODE"`
+- Run the DAL call inside `attemptChange` (or `attempt` when no page changes) from `lib/actions/result.ts`. It maps thrown codes to messages
 - Return shapes: `{ error: string }`, `{ error: { field: string[] } }`, `{ success: true, ...data }`
-- Call `revalidatePath()` after successful mutations
+- `attemptChange` revalidates the pages after a successful mutation
 - Function suffix: always `Action` (e.g., `createCandidateAction`)
 
 ---
@@ -253,15 +255,7 @@ export const createCandidateAction = async (prevState: unknown, formData: FormDa
 if (existing) throw new Error("CANDIDATE_ALREADY_EXISTS");
 ```
 
-**Actions** — catches and maps to user-facing messages:
-```typescript
-} catch (e) {
-  if (e instanceof Error && e.message === "CANDIDATE_ALREADY_EXISTS") {
-    return { error: { idNumber: ["מועמד עם תעודת זהות זו כבר קיים"] } };
-  }
-  return { error: "שגיאת שרת" };
-}
-```
+**Actions** — `attempt` / `attemptChange` catch, and `messages` in `lib/actions/result.ts` maps codes to user-facing text. Add new codes there.
 
 **Zod validation** — always `safeParse`, return field errors:
 ```typescript

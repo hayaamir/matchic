@@ -1,22 +1,27 @@
 import type { Metadata, Viewport } from "next";
 import { Frank_Ruhl_Libre, Heebo } from "next/font/google";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { Toaster } from "sonner";
 
 import { routing } from "@/i18n/routing";
+import { siteUrl } from "@/lib/siteUrl";
 import "./../globals.css";
 
 const heebo = Heebo({ variable: "--font-heebo", subsets: ["latin", "hebrew"] });
 const frank = Frank_Ruhl_Libre({ variable: "--font-frank", subsets: ["latin", "hebrew"] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  applicationName: "Matchic",
+  openGraph: { siteName: "Matchic", locale: "he_IL", type: "website", images: [{ url: "/share.jpg", width: 1200, height: 630, alt: "הזיווג משמיים. הסדר אצלך." }] },
   title: { default: "Matchic | ניהול שידוכים לשדכניות", template: "%s | Matchic" },
   description: "כל המשודכים, ההצעות והבירורים של השדכנית במקום אחד, מסודר ופרטי.",
-  icons: { icon: "/favicon.png", apple: "/favicon.png" },
+  icons: { icon: "/favicon.png", apple: "/icon-192.png" },
 };
 
-export const viewport: Viewport = { themeColor: "#ffffff" };
+export const viewport: Viewport = { themeColor: "#2b1119" };
 
 type Props = {
   children: React.ReactNode;
@@ -24,6 +29,8 @@ type Props = {
 };
 
 const RootLayout = async ({ children, params }: Props) => {
+  // Every page is rendered per request, because its scripts carry a one-time security nonce.
+  await connection();
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
 

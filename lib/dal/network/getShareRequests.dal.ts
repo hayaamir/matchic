@@ -1,6 +1,6 @@
 import "server-only";
 import { prisma } from "@/lib/prisma";
-import { ageFrom } from "@/lib/schema";
+import { ageFrom } from "@/lib/dates";
 
 export async function getShareRequests(userId: string) {
   const [incoming, outgoing] = await Promise.all([

@@ -12,6 +12,9 @@
   --color-ink-muted: var(--mc-ink-muted);
   --color-line: var(--mc-line);
   --color-paper: var(--mc-paper);
+  --color-wine: var(--mc-wine);
+  --color-wine-soft: var(--mc-wine-soft);
+  --color-cream: var(--mc-cream);
   --color-sage: var(--mc-sage);
   --color-sage-soft: var(--mc-sage-soft);
   --color-danger: var(--mc-danger);
@@ -26,9 +29,13 @@
   --mc-accent-tint: #f0d4d1;
   --mc-ink: #2a1b1f;
   --mc-ink-soft: #655450;
-  --mc-ink-muted: #85716b;
+  --mc-ink-muted: #75625c;
   --mc-line: #ebe4e2;
+  --mc-field: #9a8882;
   --mc-paper: #f9f6f5;
+  --mc-wine: #2b1119;
+  --mc-wine-soft: #43202b;
+  --mc-cream: #fff3ef;
   --mc-sage: #56724f;
   --mc-sage-soft: #eaf0e8;
   --mc-danger: #a63a3f;
@@ -69,6 +76,9 @@
     outline: 2px solid var(--mc-accent-deep);
     outline-offset: 2px;
   }
+  .bg-wine :focus-visible {
+    outline-color: var(--mc-cream);
+  }
 }
 
 @utility page {
@@ -83,6 +93,9 @@
 @utility btn-rose {
   @apply btn bg-accent-deep text-white hover:bg-[#7d424a];
 }
+@utility btn-cream {
+  @apply btn bg-cream text-wine hover:bg-white;
+}
 @utility btn-line {
   @apply btn border bg-white text-ink hover:border-accent hover:bg-accent-soft;
 }
@@ -96,7 +109,7 @@
   @apply rounded-2xl border bg-white p-5 sm:p-6;
 }
 @utility control {
-  @apply block min-h-11 w-full rounded-xl border bg-white px-3.5 py-2 text-base text-ink placeholder:text-ink-muted/70 focus:border-accent-deep focus:outline-none focus:ring-3 focus:ring-accent-soft aria-invalid:border-danger;
+  @apply block min-h-11 w-full rounded-xl border border-[var(--mc-field)] bg-white px-3.5 py-2 text-base text-ink placeholder:text-ink-muted focus:border-accent-deep focus:outline-none focus:ring-3 focus:ring-accent-soft aria-invalid:border-danger;
 }
 @utility chip {
   @apply inline-flex items-center gap-1 rounded-full bg-paper px-2.5 py-0.5 text-[13px] text-ink-soft;
@@ -113,6 +126,48 @@
 @keyframes draw {
   from {
     stroke-dashoffset: 1;
+  }
+}
+
+/* The thread of the journey follows the reader. Browsers without scroll timelines show it whole. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .journey {
+      view-timeline: --journey block;
+    }
+    .journey-thread {
+      animation: unroll linear both;
+      animation-timeline: --journey;
+      animation-range: entry 45% exit 45%;
+    }
+  }
+}
+@keyframes unroll {
+  from {
+    clip-path: inset(-10px -10px 100% -10px);
+  }
+  to {
+    clip-path: inset(-10px);
+  }
+}
+.thread-in {
+  animation: thread-in 0.7s ease-out both;
+}
+@keyframes thread-in {
+  from {
+    clip-path: inset(-20px -20px -20px 100%);
+  }
+  to {
+    clip-path: inset(-20px);
+  }
+}
+.pop {
+  animation: pop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
   }
 }
 

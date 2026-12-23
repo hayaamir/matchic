@@ -32,6 +32,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         const allowed = await Promise.all([
           consumeRateLimit(`login:${email}:${ip}`, 8, 15 * 60),
           consumeRateLimit(`login-ip:${ip}`, 60, 15 * 60),
+          // Many addresses guessing one account's password.
+          consumeRateLimit(`login-email:${email}`, 60, 60 * 60),
         ]);
         if (allowed.includes(false)) return null;
 

@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 
 import { Link } from "@/i18n/navigation";
-import { relativeDay } from "@/lib/dates";
+import { ageFrom, relativeDay } from "@/lib/dates";
 import { labelOf, maritalLabel, regionOptions, shlichutOptions, stageOptions, styleOptions } from "@/lib/labels";
 import { scoreMatch } from "@/lib/matching";
-import { ageFrom } from "@/lib/schema";
 import { getCurrentUser } from "@/lib/dal/session/getCurrentUser.dal";
 import { getMatch } from "@/lib/dal/matches/getMatch.dal";
 import { MatchReasons } from "@/components/matches/MatchReasons";
@@ -59,14 +58,14 @@ const MatchPage = async ({ params }: Props) => {
         </div>
       </header>
 
-      <StageControl id={match.id} stage={match.stage} closeReason={match.closeReason} />
+      <StageControl id={match.id} names={`${woman.firstName} ו${man.firstName}`} stage={match.stage} closeReason={match.closeReason} />
       {partner && (
         <p className="mt-4 rounded-2xl bg-sage-soft px-5 py-3 text-sage">
           הצעה משותפת עם {partner.name}{partner.phone && <>, <a href={`tel:${partner.phone}`} dir="ltr" className="font-medium underline">{partner.phone}</a></>}. ההערות ביומן ההצעה גלויות לשתיכן.
         </p>
       )}
 
-      <div className="mt-10 grid gap-10 lg:grid-cols-[1.2fr_1fr]">
+      <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[1.2fr_1fr]">
         <section>
           <h2 className="mb-3 text-2xl">זה מול זו</h2>
           {result && (
@@ -95,7 +94,7 @@ const MatchPage = async ({ params }: Props) => {
           </table>
         </section>
 
-        <div className="grid content-start gap-10">
+        <div className="grid grid-cols-1 content-start gap-10">
           <section>
             <h2 className="mb-3 text-2xl">משימות</h2>
             <TaskForm matchId={match.id} />

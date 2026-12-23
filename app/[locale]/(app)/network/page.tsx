@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { getCurrentUser } from "@/lib/dal/session/getCurrentUser.dal";
 import { getCandidates } from "@/lib/dal/candidates/getCandidates.dal";
+import { consumeRateLimit } from "@/lib/dal/security/consumeRateLimit.dal";
 import { getShareRequests } from "@/lib/dal/network/getShareRequests.dal";
 import { searchNetwork } from "@/lib/dal/network/searchNetwork.dal";
 import { NetworkResults } from "@/components/network/NetworkResults";
@@ -33,7 +34,9 @@ const NetworkPage = async ({ searchParams }: Props) => {
     searchParams,
   ]);
   const selected = candidates.find((c) => c.id === requestedId);
-  const results = selected ? await searchNetwork(user.id, selected.id) : null;
+  // Without a limit, searching with many made-up candidates could map out other matchmakers' lists.
+  const allowed = !selected || (await consumeRateLimit(`network:${user.id}`, 60, 60 * 60));
+  const results = selected && allowed ? await searchNetwork(user.id, selected.id) : null;
 
   return (
     <>
@@ -52,6 +55,7 @@ const NetworkPage = async ({ searchParams }: Props) => {
             <button className="btn-rose">חיפוש</button>
           </form>
         )}
+        {!allowed && <p role="alert" className="mt-4 text-danger">הגעת למכסת החיפושים לשעה הזאת. אפשר להמשיך עוד מעט.</p>}
         {results && selected && <NetworkResults results={results} onBehalfOf={{ id: selected.id, firstName: selected.firstName }} />}
       </section>
     </>

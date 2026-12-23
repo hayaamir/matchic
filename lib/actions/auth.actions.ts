@@ -1,6 +1,5 @@
 "use server";
 import { timingSafeEqual } from "crypto";
-import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { zPassword } from "@/lib/schema";
 import { requestIp } from "@/lib/requestIp";
@@ -13,7 +12,7 @@ import { updateProfile } from "@/lib/dal/auth/updateProfile.dal";
 import { deleteAccount } from "@/lib/dal/auth/deleteAccount.dal";
 import { claimAdmin } from "@/lib/dal/auth/claimAdmin.dal";
 import { recordAudit } from "@/lib/dal/audit/recordAudit.dal";
-import { toError } from "./result";
+import { attempt, attemptChange } from "./result";
 import type { ActionResult } from "./result";
 
 const profileShape = {
@@ -47,13 +46,10 @@ export const registerAction = async (_prev: unknown, formData: FormData): Promis
   if (!(await consumeRateLimit(`register:${await requestIp()}`, 6, 60 * 60)))
     return { error: "יותר מדי ניסיונות. נסי שוב בעוד שעה" };
 
-  try {
+  return attempt(async () => {
     const { terms: _terms, ...data } = validated.data;
     await registerUser(data);
-    return { success: true };
-  } catch (e) {
-    return toError(e);
-  }
+  });
 };
 
 export const updateProfileAction = async (_prev: unknown, formData: FormData): Promise<ActionResult> => {
@@ -62,13 +58,10 @@ export const updateProfileAction = async (_prev: unknown, formData: FormData): P
 
   const validated = profileSchema.safeParse(Object.fromEntries(formData));
   if (!validated.success) return invalid(validated.error);
-  try {
+  return attemptChange(async () => {
     await updateProfile(user.id, validated.data);
-    revalidatePath("/", "layout");
-    return { success: true, message: "הפרטים נשמרו" };
-  } catch (e) {
-    return toError(e);
-  }
+    return { message: "הפרטים נשמרו" };
+  });
 };
 
 export const changePasswordAction = async (_prev: unknown, formData: FormData): Promise<ActionResult> => {
@@ -79,13 +72,10 @@ export const changePasswordAction = async (_prev: unknown, formData: FormData): 
   if (!validated.success) return invalid(validated.error);
   if (!(await consumeRateLimit(`password:${user.id}`, 8, 15 * 60)))
     return { error: "יותר מדי ניסיונות. נסי שוב בעוד רבע שעה" };
-  try {
+  return attempt(async () => {
     await changePassword(user.id, validated.data.current, validated.data.next);
     await recordAudit(user.id, "password_changed");
-    return { success: true };
-  } catch (e) {
-    return toError(e);
-  }
+  });
 };
 
 export const resetPasswordAction = async (_prev: unknown, formData: FormData): Promise<ActionResult> => {
@@ -93,12 +83,9 @@ export const resetPasswordAction = async (_prev: unknown, formData: FormData): P
   if (!validated.success) return invalid(validated.error);
   if (!(await consumeRateLimit(`reset:${await requestIp()}`, 10, 60 * 60)))
     return { error: "יותר מדי ניסיונות. נסי שוב בעוד שעה" };
-  try {
+  return attempt(async () => {
     await redeemPasswordReset(validated.data.token, validated.data.password);
-    return { success: true };
-  } catch (e) {
-    return toError(e);
-  }
+  });
 };
 
 export const deleteAccountAction = async (_prev: unknown, formData: FormData): Promise<ActionResult> => {
@@ -106,12 +93,9 @@ export const deleteAccountAction = async (_prev: unknown, formData: FormData): P
   if (!user) return { error: "לא מורשה" };
   if (!(await consumeRateLimit(`password:${user.id}`, 8, 15 * 60)))
     return { error: "יותר מדי ניסיונות. נסי שוב בעוד רבע שעה" };
-  try {
+  return attempt(async () => {
     await deleteAccount(user.id, String(formData.get("password") ?? ""));
-    return { success: true };
-  } catch (e) {
-    return toError(e);
-  }
+  });
 };
 
 export const claimAdminAction = async (_prev: unknown, formData: FormData): Promise<ActionResult> => {
@@ -124,12 +108,9 @@ export const claimAdminAction = async (_prev: unknown, formData: FormData): Prom
   const given = Buffer.from(String(formData.get("code") ?? "").trim());
   if (expected.length < 12 || expected.length !== given.length || !timingSafeEqual(expected, given))
     return { error: "הקוד לא נכון" };
-  try {
+  return attemptChange(async () => {
     await claimAdmin(user.id);
     await recordAudit(user.id, "admin_claimed");
-    revalidatePath("/", "layout");
-    return { success: true, message: "החשבון הוגדר כמנהלת" };
-  } catch (e) {
-    return toError(e);
-  }
+    return { message: "החשבון הוגדר כמנהלת" };
+  });
 };

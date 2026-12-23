@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { defaultWeights, scoreMatch, stablePairs } from "@/lib/matching";
 import type { MatchProfile } from "@/lib/matching";
-import { ageFrom, candidateFormSchema, questionnaireFormSchema, isRealDate } from "@/lib/schema";
+import { ageFrom, isRealDate } from "@/lib/dates";
+import { candidateFormSchema, questionnaireFormSchema } from "@/lib/schema";
 import { phoneKey } from "@/lib/phone";
 
 const year = new Date().getFullYear();

@@ -22,4 +22,3 @@ export const getCurrentUser = cache(async () => {
   return user;
 });
 
-export type CurrentUser = NonNullable<Awaited<ReturnType<typeof getCurrentUser>>>;
