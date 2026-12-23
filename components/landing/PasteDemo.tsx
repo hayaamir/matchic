@@ -37,10 +37,10 @@ export const PasteDemo = () => {
           onChange={(e) => setText(e.target.value)}
           maxLength={2000}
           rows={11}
-          className="w-full resize-none rounded-3xl rounded-ss-md border-0 bg-[#e3f3db] p-5 leading-7 text-ink focus:outline-2 focus:outline-sage"
+          className="w-full resize-none rounded-3xl rounded-ss-md border-0 bg-[#eaf3e6] p-5 leading-7 text-ink focus:outline-2 focus:outline-sage"
         />
       </label>
-      <button type="button" className="btn-rose justify-self-center px-6" onClick={() => setCard(parseResume(text))}>
+      <button type="button" className="btn-primary justify-self-center px-6" onClick={() => setCard(parseResume(text))}>
         לסדר לכרטיס
         <ArrowLeft size={18} className="max-lg:hidden" aria-hidden="true" />
         <ArrowDown size={18} className="lg:hidden" aria-hidden="true" />
@@ -50,7 +50,7 @@ export const PasteDemo = () => {
           <>
             <div className="pop flex items-center gap-4">
               <Portrait name={card.firstName ?? "?"} gender={card.gender ?? "female"} className="size-16 text-3xl" />
-              <b className="font-display text-3xl">{card.firstName ?? "בלי שם"} {card.lastName}</b>
+              <b className="text-3xl font-light">{card.firstName ?? "בלי שם"} {card.lastName}</b>
             </div>
             <dl className="mt-5">
               {filled.map(([label, value], i) => (

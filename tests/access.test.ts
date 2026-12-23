@@ -26,6 +26,7 @@ const { revokeShareRequest } = await import("@/lib/dal/network/revokeShareReques
 const { getShareRequests } = await import("@/lib/dal/network/getShareRequests.dal");
 const { createMatch } = await import("@/lib/dal/matches/createMatch.dal");
 const { getMatch } = await import("@/lib/dal/matches/getMatch.dal");
+const { getMatches } = await import("@/lib/dal/matches/getMatches.dal");
 const { moveMatch } = await import("@/lib/dal/matches/moveMatch.dal");
 const { createTask } = await import("@/lib/dal/tasks/createTask.dal");
 const { createQuestionnaireLink } = await import("@/lib/dal/questionnaires/createQuestionnaireLink.dal");
@@ -115,6 +116,8 @@ describe("the network", () => {
 
     expect(await getMatch(carol, matchId)).toBeNull();
     expect(JSON.stringify(await getMatch(bella, matchId))).not.toContain("סוד");
+    const photosIn = async (userId: string) => (await getMatch(userId, matchId))!.candidateB.candidateImages.length + (await getMatches(userId))[0].candidateB.candidateImages.length;
+    expect(await photosIn(bella)).toBe(2);
     await expect(moveMatch(carol, matchId, "dating")).rejects.toThrow("NOT_FOUND");
     await moveMatch(bella, matchId, "dating");
     expect((await getCandidate(ann, shira))!.status).toBe("in_date");
@@ -127,6 +130,8 @@ describe("the network", () => {
     expect(await getCandidate(bella, shira)).toBeNull();
     expect(await getCandidate(ann, mendel)).toBeNull();
     expect(await getPhoto(bella, shiraPhoto)).toBeNull();
+    expect(await photosIn(bella)).toBe(0);
+    expect(await photosIn(ann)).toBe(2);
     await expect(revokeShareRequest(ann, incoming[0].id)).rejects.toThrow("NOT_FOUND");
   });
 });

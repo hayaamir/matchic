@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Frank_Ruhl_Libre, Heebo } from "next/font/google";
+import { IBM_Plex_Sans_Hebrew, Noto_Serif_Hebrew } from "next/font/google";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
@@ -9,8 +9,8 @@ import { routing } from "@/i18n/routing";
 import { siteUrl } from "@/lib/siteUrl";
 import "./../globals.css";
 
-const heebo = Heebo({ variable: "--font-heebo", subsets: ["latin", "hebrew"] });
-const frank = Frank_Ruhl_Libre({ variable: "--font-frank", subsets: ["latin", "hebrew"] });
+const plex = IBM_Plex_Sans_Hebrew({ variable: "--font-plex", subsets: ["latin", "hebrew"], weight: ["300", "400", "500", "600"] });
+const notoSerif = Noto_Serif_Hebrew({ variable: "--font-noto-serif", subsets: ["latin", "hebrew"], preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   icons: { icon: "/favicon.png", apple: "/icon-192.png" },
 };
 
-export const viewport: Viewport = { themeColor: "#2b1119" };
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
 type Props = {
   children: React.ReactNode;
@@ -35,7 +35,7 @@ const RootLayout = async ({ children, params }: Props) => {
   if (!hasLocale(routing.locales, locale)) notFound();
 
   return (
-    <html lang={locale} dir="rtl" className={`${heebo.variable} ${frank.variable}`}>
+    <html lang={locale} dir="rtl" className={`${plex.variable} ${notoSerif.variable}`}>
       <body>
         <NextIntlClientProvider>
           {children}

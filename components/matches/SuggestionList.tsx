@@ -61,7 +61,7 @@ export const SuggestionList = ({ candidateId, suggestions }: SuggestionListProps
             </div>
             <div className="max-md:col-span-2"><MatchReasons criteria={result.criteria} warnings={result.warnings} /></div>
             <div className="flex items-center gap-4 max-md:col-span-2 md:flex-col md:items-end md:gap-2">
-              <span className="font-display text-3xl font-bold">{score}%</span>
+              <span className="text-3xl font-light">{score}%</span>
               <button type="button" className="btn-primary" disabled={isPending} onClick={() => run(() => createMatchAction(candidateId, c.id), (r) => { toast.success("ההצעה נפתחה"); router.push(`/matches/${r.id}`); })}>
                 פתיחת הצעה
               </button>

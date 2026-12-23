@@ -49,7 +49,7 @@ const MatchPage = async ({ params }: Props) => {
         {[woman, man].map((p, i) => (
           <Link key={p.id} href={`/candidates/${p.id}`} style={{ order: i * 2 }} className="flex w-32 shrink-0 flex-col items-center gap-2 text-center hover:text-accent-deep sm:w-44">
             <Portrait name={p.firstName} gender={p.gender} photoId={p.candidateImages[0]?.id} className="size-24 text-4xl sm:size-28" />
-            <b className="font-display text-xl leading-tight">{p.firstName} {p.lastName}</b>
+            <b className="text-xl leading-tight font-normal">{p.firstName} {p.lastName}</b>
           </Link>
         ))}
         <div style={{ order: 1 }} className="-mx-6 min-w-0 flex-1 pt-7 text-center sm:-mx-10">
@@ -70,7 +70,7 @@ const MatchPage = async ({ params }: Props) => {
           <h2 className="mb-3 text-2xl">זה מול זו</h2>
           {result && (
             <div className="mb-5 flex gap-5 rounded-2xl bg-accent-soft p-5">
-              <span className="font-display text-4xl font-bold">{result.score}%</span>
+              <span className="text-4xl font-light">{result.score}%</span>
               <MatchReasons criteria={result.criteria} warnings={result.warnings} />
             </div>
           )}

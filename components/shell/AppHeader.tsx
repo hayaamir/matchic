@@ -41,8 +41,8 @@ export const AppHeader = ({ name, unread, isAdmin }: AppHeaderProps) => {
                 href={item.href}
                 aria-current={isActive(item.href) ? "page" : undefined}
                 className={cn(
-                  "rounded-full px-4 py-2 text-[15px] font-medium",
-                  isActive(item.href) ? "bg-accent-soft text-accent-deep" : "text-ink-soft hover:text-ink"
+                  "relative flex h-16 items-center px-4 text-[15px]",
+                  isActive(item.href) ? "font-medium text-ink after:absolute after:inset-x-4 after:bottom-0 after:h-0.5 after:bg-accent-deep" : "text-ink-soft hover:text-ink"
                 )}
               >
                 {item.label}

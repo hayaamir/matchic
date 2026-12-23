@@ -50,7 +50,7 @@ Data access goes through Server Actions and DAL functions:
 - **`auth.config.ts`** — Edge-safe config (no Prisma) used in middleware
 - **`middleware.ts`** — NextAuth + next-intl combined middleware; all routes are protected by default
 - In Server Actions and pages: `const user = await getCurrentUser(); if (!user) return { error: "..." }`. It also rejects blocked users and sessions from before a password change, so never rely on `auth()` alone
-- `lib/dal/candidates/getCandidateAccess.dal.ts` is the single place that decides who may see a candidate (owner / full / preview)
+- `lib/dal/candidates/getCandidateAccess.dal.ts` decides who may see a candidate (owner / full / preview). `lib/dal/photos/visiblePhoto.ts` is the same rule as a query, for photos in lists of proposals: change both together
 
 ### Routing
 
@@ -81,7 +81,11 @@ Keep both in sync when changing data shapes.
 
 ### Look and feel
 
-The ribbon of the logo runs through the whole product. `components/ui/Silk.tsx` draws it as live satin with WebGL (shader in `silkShader.ts`) on wine backgrounds (`bg-wine text-cream`, `btn-cream`). It pauses off screen and stands still for visitors who prefer reduced motion. `/logo-light.png` is for dark backgrounds, `/Matchic.png` for light ones. The landing demos (`components/landing/`) run the real `lib/matching.ts` and `lib/parseResume.ts` in the browser, so keep both free of server code.
+Two audiences, two voices. The app and the landing page are for matchmakers only. The questionnaire (`app/[locale]/q/[token]`) is a personal letter from one matchmaker to one candidate: no app header, one short step at a time, built for a phone.
+
+White and mist surfaces, aubergine ink, and the rose of the logo as the only accent (tokens in `app/globals.css`). Headings are light: `display` (IBM Plex Sans Hebrew 300) in the app, `font-letter` (Noto Serif Hebrew) in the questionnaire. No bold display type, no dark sections.
+
+The ribbon of the logo is used sparingly. `components/ui/Silk.tsx` draws it as pale satin with WebGL (shader in `silkShader.ts`), `Ribbon.tsx` is the small SVG version. Silk pauses off screen and stands still for visitors who prefer reduced motion. The landing demos (`components/landing/`) run the real `lib/matching.ts` and `lib/parseResume.ts` in the browser, so keep both free of server code.
 
 ### Security headers
 

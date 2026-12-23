@@ -1,9 +1,10 @@
 import "server-only";
 import { prisma } from "@/lib/prisma";
+import { visiblePhoto } from "@/lib/dal/photos/visiblePhoto";
 
 export async function getMatch(userId: string, id: string) {
   const person = {
-    include: { candidateImages: { select: { id: true }, orderBy: { uploadedAt: "asc" }, take: 1 } },
+    include: { candidateImages: visiblePhoto(userId) },
     omit: { privateNotes: true, tags: true, idNumber: true, phoneKey: true },
   } as const;
   return prisma.match.findFirst({

@@ -2,11 +2,15 @@ import type { Metadata } from "next";
 
 import { openQuestionnaire } from "@/lib/dal/questionnaires/openQuestionnaire.dal";
 import { Questionnaire } from "@/components/CandidateForm/Questionnaire";
-import { Silk } from "@/components/ui/Silk";
 
+const title = "שאלון היכרות";
+const description = "שאלון אישי מהשדכנית שלך";
+
+// The link travels by WhatsApp to the candidate, so its preview must not advertise the app for matchmakers.
 export const metadata: Metadata = {
-  title: "שאלון היכרות",
-  description: "שאלון אישי וסודי מהשדכנית שלך",
+  title: { absolute: title },
+  description,
+  openGraph: { title, description, siteName: title, images: [{ url: "/share-questionnaire.jpg", width: 1200, height: 630, alt: title }] },
   robots: { index: false },
 };
 export const dynamic = "force-dynamic";
@@ -24,25 +28,16 @@ const QuestionnairePage = async ({ params }: Props) => {
   const link = await openQuestionnaire(token);
 
   return (
-    <>
-      <header className="relative isolate h-40 overflow-hidden bg-wine sm:h-52">
-        <Silk className="absolute inset-0 -z-10 size-full" thickness={0.24} />
-        <div className="mx-auto max-w-2xl px-5 pt-6">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo-light.png" alt="Matchic" width={120} height={40} />
-        </div>
-      </header>
-      <main className="mx-auto max-w-2xl px-5 py-8 sm:py-12">
+    <main className="flex min-h-dvh flex-col bg-paper">
       {link.state === "open" ? (
         <Questionnaire token={token} matchmaker={link.matchmaker} />
       ) : (
-        <div className="py-16 text-center">
-          <h1 className="text-4xl">{closed[link.state].title}</h1>
-          <p className="mt-3 text-ink-soft">{closed[link.state].text}</p>
+        <div className="m-auto max-w-lg px-6 py-16 text-center">
+          <h1 className="font-letter text-4xl font-light sm:text-5xl">{closed[link.state].title}</h1>
+          <p className="mt-4 text-lg text-ink-soft">{closed[link.state].text}</p>
         </div>
       )}
-      </main>
-    </>
+    </main>
   );
 };
 

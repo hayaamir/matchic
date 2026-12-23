@@ -17,7 +17,7 @@ export const MatchRow = ({ match, userId }: MatchRowProps) => {
         <Portrait name={woman.firstName} gender="female" photoId={woman.candidateImages[0]?.id} className="border-2 border-white" />
       </span>
       <span className="min-w-0 flex-1">
-        <b className="block truncate">{man.firstName} {man.lastName} ו{woman.firstName} {woman.lastName}</b>
+        <b className="block truncate font-medium">{man.firstName} {man.lastName} ו{woman.firstName} {woman.lastName}</b>
         <span className="block truncate text-sm text-ink-muted">
           {ageFrom(man.dateOfBirth)} ו-{ageFrom(woman.dateOfBirth)}
           {partner && ` · עם ${partner.name}`} · {relativeDay(match.updatedAt)}

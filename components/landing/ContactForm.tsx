@@ -9,7 +9,7 @@ export const ContactForm = () => {
   const [state, dispatch, isPending] = useActionState(contactAction, null);
 
   if (state?.success)
-    return <p role="status" className="self-center font-display text-2xl">{state.message}</p>;
+    return <p role="status" className="self-center text-2xl font-normal">{state.message}</p>;
 
   return (
     <form action={dispatch} className="grid gap-4">

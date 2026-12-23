@@ -10,15 +10,17 @@ type SilkProps = {
   className?: string;
   // Width of the ribbon as a share of the smaller side of the canvas.
   thickness?: number;
+  // Drawn in a box of 120 by 40, like the logo.
+  path?: string;
 };
 
 const pointCount = 420;
 const shadowReach = 1.5;
 const valuesPerPoint = 8;
 
-const sampleLogo = () => {
+const samplePath = (d: string) => {
   const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-  path.setAttribute("d", logoRibbonPath);
+  path.setAttribute("d", d);
   const length = path.getTotalLength();
   return Array.from({ length: pointCount }, (_, i) => {
     const { x, y } = path.getPointAtLength((length * i) / (pointCount - 1));
@@ -38,9 +40,9 @@ const createProgram = (gl: WebGLRenderingContext) => {
   return gl.getProgramParameter(program, gl.LINK_STATUS) ? program : null;
 };
 
-// The ribbon of the Matchic logo as live satin. It ties itself on arrival, breathes,
+// The ribbon of the Matchic logo as live, pale satin. It ties itself on arrival, breathes,
 // and leans away from the pointer. Without WebGL the background simply stays plain.
-export const Silk = ({ className, thickness = 0.17 }: SilkProps) => {
+export const Silk = ({ className, thickness = 0.11, path = logoRibbonPath }: SilkProps) => {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -60,7 +62,7 @@ export const Silk = ({ className, thickness = 0.17 }: SilkProps) => {
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     const sizeUniform = gl.getUniformLocation(program, "size");
 
-    const line = sampleLogo();
+    const line = samplePath(path);
     const vertices = new Float32Array(pointCount * valuesPerPoint);
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const pointer = { x: -9999, y: -9999, force: 0 };
@@ -71,7 +73,7 @@ export const Silk = ({ className, thickness = 0.17 }: SilkProps) => {
 
     const draw = (time: number) => {
       const t = time / 1000;
-      const arrival = still ? 1 : Math.min(1, t / 2.6);
+      const arrival = still ? 1 : Math.min(1, t / 1.8);
       const shown = Math.max(2, Math.ceil(pointCount * (1 - (1 - arrival) ** 3)));
       const half = Math.min(width, height) * thickness * 0.5;
 
@@ -81,8 +83,8 @@ export const Silk = ({ className, thickness = 0.17 }: SilkProps) => {
         const dx = x - pointer.x;
         const dy = y - pointer.y;
         const near = Math.max(0, 1 - Math.hypot(dx, dy) / 240) ** 2 * pointer.force;
-        x += dx * near * 0.4;
-        y += dy * near * 0.4;
+        x += dx * near * 0.18;
+        y += dy * near * 0.18;
         return { x, y };
       });
 
@@ -168,7 +170,7 @@ export const Silk = ({ className, thickness = 0.17 }: SilkProps) => {
       visible.disconnect();
       window.removeEventListener("pointermove", move);
     };
-  }, [thickness]);
+  }, [thickness, path]);
 
   return <canvas ref={ref} aria-hidden="true" className={cn("pointer-events-none block", className)} />;
 };

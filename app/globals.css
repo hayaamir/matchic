@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-heebo);
-  --font-display: var(--font-frank);
+  --font-sans: var(--font-plex);
+  --font-letter: var(--font-noto-serif);
   --color-accent: var(--mc-accent);
   --color-accent-deep: var(--mc-accent-deep);
   --color-accent-soft: var(--mc-accent-soft);
@@ -12,9 +12,7 @@
   --color-ink-muted: var(--mc-ink-muted);
   --color-line: var(--mc-line);
   --color-paper: var(--mc-paper);
-  --color-wine: var(--mc-wine);
-  --color-wine-soft: var(--mc-wine-soft);
-  --color-cream: var(--mc-cream);
+  --color-mist: var(--mc-mist);
   --color-sage: var(--mc-sage);
   --color-sage-soft: var(--mc-sage-soft);
   --color-danger: var(--mc-danger);
@@ -23,19 +21,17 @@
 
 :root {
   color-scheme: light;
-  --mc-accent: #c88a8e;
-  --mc-accent-deep: #96525a;
-  --mc-accent-soft: #faeeed;
-  --mc-accent-tint: #f0d4d1;
-  --mc-ink: #2a1b1f;
-  --mc-ink-soft: #655450;
-  --mc-ink-muted: #75625c;
-  --mc-line: #ebe4e2;
-  --mc-field: #9a8882;
-  --mc-paper: #f9f6f5;
-  --mc-wine: #2b1119;
-  --mc-wine-soft: #43202b;
-  --mc-cream: #fff3ef;
+  --mc-accent: #c48791;
+  --mc-accent-deep: #984959;
+  --mc-accent-soft: #f9f1f3;
+  --mc-accent-tint: #efdbdf;
+  --mc-ink: #231b27;
+  --mc-ink-soft: #5a5060;
+  --mc-ink-muted: #6e6474;
+  --mc-line: #e8e4e9;
+  --mc-field: #958c9b;
+  --mc-paper: #f8f6f8;
+  --mc-mist: #f4eff3;
   --mc-sage: #56724f;
   --mc-sage-soft: #eaf0e8;
   --mc-danger: #a63a3f;
@@ -53,14 +49,14 @@
   body {
     background: #fff;
     color: var(--mc-ink);
-    font-family: var(--font-heebo), sans-serif;
+    font-family: var(--font-plex), sans-serif;
     line-height: 1.6;
   }
   h1,
   h2 {
-    font-family: var(--font-frank), serif;
-    font-weight: 700;
-    line-height: 1.15;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
     text-wrap: balance;
   }
   button,
@@ -76,9 +72,6 @@
     outline: 2px solid var(--mc-accent-deep);
     outline-offset: 2px;
   }
-  .bg-wine :focus-visible {
-    outline-color: var(--mc-cream);
-  }
 }
 
 @utility page {
@@ -88,13 +81,16 @@
   @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2 text-[15px] font-medium whitespace-nowrap transition-colors disabled:opacity-55;
 }
 @utility btn-primary {
-  @apply btn bg-ink text-white hover:bg-[#46303a];
+  @apply btn bg-ink text-white hover:bg-[#40344a];
 }
 @utility btn-rose {
-  @apply btn bg-accent-deep text-white hover:bg-[#7d424a];
+  @apply btn bg-accent-deep text-white hover:bg-[#7f3b4a];
 }
-@utility btn-cream {
-  @apply btn bg-cream text-wine hover:bg-white;
+/* Large, light headings. */
+@utility display {
+  font-weight: 300;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
 }
 @utility btn-line {
   @apply btn border bg-white text-ink hover:border-accent hover:bg-accent-soft;
@@ -129,27 +125,6 @@
   }
 }
 
-/* The thread of the journey follows the reader. Browsers without scroll timelines show it whole. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .journey {
-      view-timeline: --journey block;
-    }
-    .journey-thread {
-      animation: unroll linear both;
-      animation-timeline: --journey;
-      animation-range: entry 45% exit 45%;
-    }
-  }
-}
-@keyframes unroll {
-  from {
-    clip-path: inset(-10px -10px 100% -10px);
-  }
-  to {
-    clip-path: inset(-10px);
-  }
-}
 .thread-in {
   animation: thread-in 0.7s ease-out both;
 }
@@ -175,7 +150,7 @@ dialog {
   margin: auto;
 }
 dialog::backdrop {
-  background: rgb(42 27 31 / 0.45);
+  background: rgb(35 27 39 / 0.4);
 }
 
 @media (prefers-reduced-motion: reduce) {

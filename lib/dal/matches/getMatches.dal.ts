@@ -1,14 +1,14 @@
 import "server-only";
 import { prisma } from "@/lib/prisma";
-
-const person = {
-  select: {
-    id: true, firstName: true, lastName: true, dateOfBirth: true, city: true, gender: true,
-    candidateImages: { select: { id: true }, orderBy: { uploadedAt: "asc" }, take: 1 },
-  },
-} as const;
+import { visiblePhoto } from "@/lib/dal/photos/visiblePhoto";
 
 export async function getMatches(userId: string, candidateId?: string) {
+  const person = {
+    select: {
+      id: true, firstName: true, lastName: true, dateOfBirth: true, city: true, gender: true,
+      candidateImages: visiblePhoto(userId),
+    },
+  } as const;
   return prisma.match.findMany({
     where: {
       OR: [{ userAId: userId }, { userBId: userId }],
