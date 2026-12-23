@@ -44,26 +44,26 @@ const DashboardPage = async () => {
 
   return (
     <>
-      <section className="relative isolate mb-10 overflow-hidden rounded-[28px] bg-wine text-cream">
-        <Silk className="absolute inset-y-0 end-0 -z-10 h-full w-full [mask-image:linear-gradient(to_right,#000_55%,transparent)] opacity-60 sm:w-2/3 sm:opacity-100" />
+      <section className="relative isolate mb-10 overflow-hidden rounded-3xl bg-mist">
+        <Silk thickness={0.16} className="absolute top-0 end-0 -z-10 hidden h-48 w-1/2 sm:block" />
         <div className="px-6 pt-8 pb-7 sm:px-9 sm:pt-10">
-          <h1 className="text-4xl sm:text-6xl">שלום, {user.firstName ?? user.name ?? ""}</h1>
-          <p className="mt-3 text-lg text-cream/85">
+          <h1 className="display text-4xl sm:text-6xl">שלום, {user.firstName ?? user.name ?? ""}</h1>
+          <p className="mt-3 text-lg text-ink-soft">
             {dueTasks.length === 0 ? "אין משימות דחופות להיום." : dueTasks.length === 1 ? "משימה אחת מחכה לך היום." : `${dueTasks.length} משימות מחכות לך היום.`}
           </p>
           {stats.total > 0 && (
-            <div className="mt-6 flex flex-wrap gap-2 text-ink">
-              <Link href="/matches/round" className="btn-cream">סבב התאמות</Link>
+            <div className="mt-6 flex flex-wrap gap-2">
+              <Link href="/matches/round" className="btn-primary">סבב התאמות</Link>
               <NewLinkButton />
             </div>
           )}
         </div>
         {stats.total > 0 && (
-          <dl className="grid grid-cols-2 border-t border-cream/15 bg-wine/75 lg:grid-cols-4">
+          <dl className="grid grid-cols-2 gap-px border-t border-white bg-white lg:grid-cols-4">
             {numbers.map((n) => (
-              <Link key={n.label} href={n.href} className="flex flex-col-reverse justify-end px-6 py-4 hover:bg-cream/10 sm:px-9">
-                <dt className="text-[15px] text-cream/80">{n.label}</dt>
-                <dd className="font-display text-4xl font-bold">{n.value}</dd>
+              <Link key={n.label} href={n.href} className="flex flex-col-reverse justify-end bg-mist px-6 py-5 hover:bg-accent-soft sm:px-9">
+                <dt className="text-[15px] text-ink-soft">{n.label}</dt>
+                <dd className="text-4xl font-light">{n.value}</dd>
               </Link>
             ))}
           </dl>

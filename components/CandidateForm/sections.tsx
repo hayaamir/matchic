@@ -19,29 +19,43 @@ const Personal = ({ form }: SectionProps) => {
       <TextField form={form} name="dateOfBirth" label="תאריך לידה" type="date" required />
       <TextField form={form} name="phone" label="טלפון" type="tel" required autoComplete="off" />
       <TextField form={form} name="email" label="אימייל" type="email" autoComplete="off" />
+    </div>
+  );
+};
+
+const Home = ({ form }: SectionProps) => {
+  const marital = form.watch("maritalStatus");
+  return (
+    <div className={grid}>
       <TextField form={form} name="city" label="עיר" />
       <TextField form={form} name="heightCm" label="גובה בס״מ" type="number" inputMode="numeric" placeholder="165" />
       <ChoiceField form={form} name="region" label="אזור" options={regionOptions} className={wide} />
+      <ChoiceField form={form} name="maritalStatus" label="מצב משפחתי" options={maritalOptions} className={wide} />
+      {(marital === "divorced" || marital === "widowed") && (
+        <TextField form={form} name="childrenCount" label="מספר ילדים" type="number" inputMode="numeric" />
+      )}
     </div>
   );
 };
 
 const Background = ({ form }: SectionProps) => {
-  const marital = form.watch("maritalStatus");
   return (
     <div className={grid}>
       <ChoiceField form={form} name="sector" label="מגזר" options={sectorOptions} className={wide} required />
       <ChoiceField form={form} name="style" label="סגנון" options={styleOptions} className={wide} />
       <ChoiceField form={form} name="shlichut" label="שליחות" options={shlichutOptions} className={wide} />
-      <ChoiceField form={form} name="maritalStatus" label="מצב משפחתי" options={maritalOptions} className={wide} />
-      {(marital === "divorced" || marital === "widowed") && (
-        <TextField form={form} name="childrenCount" label="מספר ילדים" type="number" inputMode="numeric" />
-      )}
       {form.watch("gender") === "male" && <CheckField form={form} name="isCohen" label="כהן" className="self-center" />}
-      <TextField form={form} name="education" label="לימודים" hint="ישיבה, סמינר, תואר או תעודה" className={wide} />
-      <TextField form={form} name="occupation" label="עיסוק" className={wide} />
       <TextField form={form} name="ethnicity" label="עדה" />
       <TextField form={form} name="languages" label="שפות" />
+    </div>
+  );
+};
+
+const Occupation = ({ form }: SectionProps) => {
+  return (
+    <div className={grid}>
+      <TextField form={form} name="education" label="לימודים" hint="ישיבה, סמינר, תואר או תעודה" className={wide} />
+      <TextField form={form} name="occupation" label="עיסוק" className={wide} />
       <LongField form={form} name="about" label="קצת על עצמי" hint="אופי, תחביבים, מה עושה לך טוב" className={wide} />
     </div>
   );
@@ -108,9 +122,11 @@ export type Section = {
 };
 
 export const sections: Section[] = [
-  { id: "personal", title: "פרטים אישיים", fields: ["firstName", "lastName", "gender", "dateOfBirth", "phone", "email", "city", "heightCm", "region"], Body: Personal },
-  { id: "background", title: "רקע ואופי", fields: ["sector", "style", "shlichut", "maritalStatus", "childrenCount", "isCohen", "education", "occupation", "ethnicity", "languages", "about"], Body: Background },
-  { id: "family", title: "משפחה", fields: ["fatherName", "fatherOccupation", "motherName", "motherOccupation", "siblings"], Body: Family },
+  { id: "personal", title: "פרטים אישיים", fields: ["firstName", "lastName", "gender", "dateOfBirth", "phone", "email"], Body: Personal },
+  { id: "home", title: "פרטים כלליים", fields: ["city", "heightCm", "region", "maritalStatus", "childrenCount"], Body: Home },
+  { id: "background", title: "רקע", fields: ["sector", "style", "shlichut", "isCohen", "ethnicity", "languages"], Body: Background },
+  { id: "occupation", title: "עיסוק ואופי", fields: ["education", "occupation", "about"], Body: Occupation },
+  { id: "family", title: "ההורים והבית", fields: ["fatherName", "fatherOccupation", "motherName", "motherOccupation", "siblings"], Body: Family },
   { id: "looking", title: "מה מחפשים", fields: ["prefAgeMin", "prefAgeMax", "prefHeightMin", "prefHeightMax", "prefStyles", "prefShlichut", "prefMarital", "prefRegions", "prefSectors", "lookingFor"], Body: LookingFor },
   { id: "references", title: "אנשי קשר לבירורים", text: "אנשים שמכירים היטב ואפשר להתקשר אליהם.", fields: ["references"], Body: References },
 ];

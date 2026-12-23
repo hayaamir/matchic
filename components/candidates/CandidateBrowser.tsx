@@ -132,7 +132,7 @@ export const CandidateBrowser = ({ candidates, initialStatus }: CandidateBrowser
             <Link href={`/candidates/${c.id}`} className="grid grid-cols-[auto_1fr_auto] items-center gap-x-4 px-2 py-3.5 hover:bg-paper md:grid-cols-[auto_1.3fr_1.6fr_1fr_auto]">
               <Portrait name={c.firstName} gender={c.gender} photoId={c.photoId} className="size-14" />
               <span className="min-w-0">
-                <b className="block truncate text-[17px]">{c.firstName} {c.lastName}</b>
+                <b className="block truncate font-medium text-[17px]">{c.firstName} {c.lastName}</b>
                 <span className="block truncate text-[15px] text-ink-soft">{[ageFrom(c.dateOfBirth), c.city].filter(Boolean).join(" · ")}</span>
               </span>
               <span className="hidden min-w-0 text-[15px] text-ink-soft md:block">

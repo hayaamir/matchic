@@ -67,7 +67,7 @@ export const AuthForm = ({ initialMode }: AuthFormProps) => {
           </button>
         ))}
       </div>
-      <h1 className="text-4xl">{isRegister ? "נעים להכיר" : "ברוכה השבה"}</h1>
+      <h1 className="display text-5xl">{isRegister ? "נעים להכיר" : "ברוכה השבה"}</h1>
 
       {/* method="post": a click before the page finished loading must not put the password in the address bar. */}
       <form method="post" onSubmit={submit} noValidate className="mt-7 grid gap-4">

@@ -8,8 +8,8 @@ export const Ribbon = ({ className }: RibbonProps) => {
     <svg viewBox="0 0 120 40" fill="none" aria-hidden="true" className={className}>
       <defs>
         <linearGradient id="mc-ribbon" x1="0" x2="1">
-          <stop offset="0" stopColor="#F0B8B5" />
-          <stop offset="1" stopColor="#B4616A" />
+          <stop offset="0" stopColor="#EBC3C9" />
+          <stop offset="1" stopColor="#B06573" />
         </linearGradient>
       </defs>
       <path
@@ -17,7 +17,7 @@ export const Ribbon = ({ className }: RibbonProps) => {
         pathLength={1}
         d={logoRibbonPath}
         stroke="url(#mc-ribbon)"
-        strokeWidth="5"
+        strokeWidth="3"
         strokeLinecap="round"
       />
     </svg>

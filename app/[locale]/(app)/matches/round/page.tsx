@@ -42,7 +42,7 @@ const RoundPage = async () => {
                 ))}
                 <div style={{ order: 1 }} className="-mx-6 flex-1 pt-5 text-center">
                   <Ribbon className="w-full" />
-                  <span className="font-display text-2xl font-bold">{result.score}%</span>
+                  <span className="text-2xl font-normal">{result.score}%</span>
                 </div>
               </div>
               <div className="mt-4 flex-1 border-t pt-4"><MatchReasons criteria={result.criteria} warnings={result.warnings} /></div>

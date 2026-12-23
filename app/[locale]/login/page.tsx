@@ -19,15 +19,15 @@ const Login = async ({ searchParams }: Props) => {
       <div className="flex flex-col px-5 py-6 sm:px-12">
         <Link href="/" className="self-start">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/Matchic.png" alt="Matchic, לדף הבית" width={132} height={44} />
+          <img src="/Matchic.png" alt="Matchic, לדף הבית" width={132} height={44} className="mix-blend-multiply" />
         </Link>
         <div className="m-auto w-full max-w-md py-8">
           <AuthForm initialMode={mode === "register" ? "register" : "login"} />
         </div>
       </div>
-      <aside className="relative isolate hidden flex-col justify-end overflow-hidden bg-wine p-16 text-cream lg:flex">
+      <aside className="relative isolate hidden flex-col justify-end overflow-hidden bg-mist p-16 lg:flex">
         <Silk className="absolute inset-x-0 top-0 -z-10 h-3/4 w-full" />
-        <p className="max-w-lg font-display text-5xl leading-tight font-bold">
+        <p className="display max-w-lg text-5xl leading-tight">
           עוד יישמע… קול ששון וקול שמחה, קול חתן וקול כלה.
         </p>
       </aside>

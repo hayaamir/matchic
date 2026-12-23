@@ -28,12 +28,12 @@ const PersonButton = ({ person, selected, onSelect }: PersonButtonProps) => {
       onClick={onSelect}
       className={cn(
         "flex w-full flex-col items-center gap-2 rounded-3xl p-3 text-center transition sm:flex-row sm:gap-4 sm:p-4 sm:text-start",
-        selected ? "bg-white shadow-[0_16px_40px_-18px_rgb(43_17_25/0.45)]" : "hover:bg-white/60"
+        selected ? "bg-white shadow-[0_20px_50px_-26px_rgb(70_40_60/0.4)]" : "hover:bg-white/60"
       )}
     >
-      <Portrait name={person.firstName} gender={person.gender} className={cn("size-16 text-3xl transition sm:size-20", selected && "ring-3 ring-accent-deep ring-offset-3")} />
+      <Portrait name={person.firstName} gender={person.gender} className={cn("size-16 text-3xl transition sm:size-20", selected && "ring-1 ring-accent-deep ring-offset-4")} />
       <span>
-        <b className="block font-display text-xl leading-tight sm:text-2xl">{person.firstName}, {ageFrom(person.dateOfBirth)}</b>
+        <span className="block text-xl leading-tight sm:text-2xl">{person.firstName}, {ageFrom(person.dateOfBirth)}</span>
         <span className="text-sm leading-snug text-ink-soft sm:text-[15px]">{person.line}</span>
       </span>
     </button>
@@ -64,9 +64,9 @@ export const MatchGame = () => {
               className="thread-in"
               d={blocked
                 ? `M200 ${y(womanAt)}C160 ${y(womanAt)} 150 ${y(womanAt) + 12} 128 ${y(womanAt) + 30}`
-                : `M200 ${y(womanAt)}C120 ${y(womanAt)} 60 150 100 140S80 ${y(manAt)} 0 ${y(manAt)}`}
-              stroke={blocked ? "#a63a3f" : "#96525a"}
-              strokeWidth={result ? 2 + result.score / 14 : 3}
+                : `M200 ${y(womanAt)}C90 ${y(womanAt)} 110 ${y(manAt)} 0 ${y(manAt)}`}
+              stroke={blocked ? "var(--mc-danger)" : "var(--mc-accent-deep)"}
+              strokeWidth={result ? 1 + result.score / 40 : 1.5}
               strokeLinecap="round"
               vectorEffect="non-scaling-stroke"
               fill="none"
@@ -84,18 +84,18 @@ export const MatchGame = () => {
             {woman || man ? `ועם מי תחברי את ${(woman ?? man)?.firstName}?` : "בחרי כלה וחתן, ותראי מה המערכת חושבת."}
           </p>
         ) : (
-          <div key={`${woman.id}${man.id}`} className="pop rounded-3xl bg-white p-6 shadow-[0_24px_60px_-30px_rgb(43_17_25/0.5)] sm:p-7">
+          <div key={`${woman.id}${man.id}`} className="pop rounded-3xl bg-white p-6 shadow-[0_30px_70px_-34px_rgb(70_40_60/0.4)] sm:p-7">
             {result ? (
               <div className="flex items-start gap-5 sm:gap-7">
-                <span className="font-display text-6xl leading-none font-bold text-accent-deep sm:text-7xl">{result.score}</span>
+                <span className="text-6xl leading-none text-accent-deep sm:text-7xl font-light">{result.score}</span>
                 <div>
-                  <p className="mb-2 font-display text-2xl leading-tight font-bold">{verdict(result.score)}</p>
+                  <p className="mb-2 text-2xl leading-tight font-normal">{verdict(result.score)}</p>
                   <MatchReasons criteria={result.criteria} warnings={result.warnings} />
                 </div>
               </div>
             ) : (
               <>
-                <p className="font-display text-2xl font-bold">החוט הזה לא ייקשר</p>
+                <p className="text-2xl font-normal">החוט הזה לא ייקשר</p>
                 <p className="mt-1 text-ink-soft">
                   {man.isCohen && woman.maritalStatus === "divorced" ? `${man.firstName} כהן ו${woman.firstName} גרושה. המערכת עוצרת לפני שמישהו נפגע.` : "פער הגילים גדול מדי, אז הזוג לא יוצע."}
                 </p>
