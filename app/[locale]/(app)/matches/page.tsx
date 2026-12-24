@@ -18,7 +18,7 @@ const MatchesPage = async () => {
   return (
     <>
       <PageHeader title="הצעות">
-        <Link href="/matches/round" className="btn-rose">סבב התאמות</Link>
+        <Link href="/matches/round" className="btn-primary">סבב התאמות</Link>
       </PageHeader>
       {matches.length === 0 ? (
         <EmptyState title="עוד אין הצעות" text="סבב התאמות עובר על כל מי שממתין ומציע לכל אחד לכל היותר הצעה אחת.">

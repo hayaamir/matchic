@@ -31,7 +31,7 @@ export const PasteDemo = () => {
   return (
     <div className="grid items-center gap-5 lg:grid-cols-[1fr_auto_1fr]">
       <label className="block">
-        <span className="mb-2 block text-[15px] text-ink-soft">ההודעה, כמו שהיא הגיעה בוואטסאפ</span>
+        <span className="mb-2 block font-semibold">ההודעה, כמו שהיא הגיעה בוואטסאפ</span>
         <textarea
           value={text}
           onChange={(e) => setText(e.target.value)}
@@ -45,12 +45,12 @@ export const PasteDemo = () => {
         <ArrowLeft size={18} className="max-lg:hidden" aria-hidden="true" />
         <ArrowDown size={18} className="lg:hidden" aria-hidden="true" />
       </button>
-      <div aria-live="polite" className="min-h-88 rounded-3xl border bg-white p-6">
+      <div aria-live="polite" className="min-h-88 rounded-3xl bg-white p-6">
         {card ? (
           <>
             <div className="pop flex items-center gap-4">
               <Portrait name={card.firstName ?? "?"} gender={card.gender ?? "female"} className="size-16 text-3xl" />
-              <b className="text-3xl font-light">{card.firstName ?? "בלי שם"} {card.lastName}</b>
+              <b className="text-3xl font-display font-bold">{card.firstName ?? "בלי שם"} {card.lastName}</b>
             </div>
             <dl className="mt-5">
               {filled.map(([label, value], i) => (

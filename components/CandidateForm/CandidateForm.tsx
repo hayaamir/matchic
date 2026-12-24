@@ -71,7 +71,7 @@ export const CandidateForm = ({ candidate }: CandidateFormProps) => {
           </div>
           <div onBlur={id === "personal" ? (e) => (e.target as HTMLInputElement).name === "phone" && checkPhone() : undefined}>
             {id === "personal" && duplicate && (
-              <p role="status" className="mb-5 rounded-xl bg-[#fbf1dc] px-4 py-3 text-[15px]">
+              <p role="status" className="mb-5 rounded-xl bg-accent-soft px-4 py-3 text-[15px]">
                 הטלפון הזה כבר רשום אצלך אצל{" "}
                 <Link href={`/candidates/${duplicate.id}`} className="link">{duplicate.firstName} {duplicate.lastName}</Link>. אם זה טלפון של הורה, אפשר להמשיך.
               </p>
@@ -97,7 +97,7 @@ export const CandidateForm = ({ candidate }: CandidateFormProps) => {
       </section>
 
       <div className="sticky bottom-16 z-10 -mx-4 flex gap-2 border-t bg-white px-4 py-3 lg:bottom-0">
-        <button className="btn-rose px-8" disabled={isPending}>{isPending ? "שומרת…" : "שמירת הכרטיס"}</button>
+        <button className="btn-primary px-8" disabled={isPending}>{isPending ? "שומרת…" : "שמירת הכרטיס"}</button>
         <Link href={candidate ? `/candidates/${candidate.id}` : "/candidates"} className="btn-quiet">ביטול</Link>
       </div>
     </form>

@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 
 import { Link } from "@/i18n/navigation";
+import { cn } from "@/lib/utils";
 import { daysFromToday, relativeDay } from "@/lib/dates";
 import { getCurrentUser } from "@/lib/dal/session/getCurrentUser.dal";
 import { getDashboard } from "@/lib/dal/dashboard/getDashboard.dal";
@@ -13,7 +14,7 @@ import { MatchRow } from "@/components/matches/MatchRow";
 import { NewLinkButton } from "@/components/questionnaires/NewLinkButton";
 import { TaskList } from "@/components/tasks/TaskList";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { Silk } from "@/components/ui/Silk";
+import { Lchaim } from "@/components/ui/Lchaim";
 
 export const metadata: Metadata = { title: "היום" };
 
@@ -36,34 +37,34 @@ const DashboardPage = async () => {
   const shown = [...stuck, ...live.filter((m) => !isStuck(m))].slice(0, 6);
 
   const numbers = [
-    { label: "ממתינים להצעה", value: stats.waiting, href: "/candidates?status=active" },
-    { label: "הצעות פתוחות", value: stats.openMatches, href: "/matches" },
-    { label: "שאלונים לבדיקה", value: stats.needsReview, href: "/candidates?status=review" },
-    { label: "שידוכים שנסגרו השנה", value: stats.engagedThisYear, href: "/reports" },
+    { label: "ממתינים להצעה", value: stats.waiting, href: "/candidates?status=active", tone: "bg-accent-tint" },
+    { label: "הצעות פתוחות", value: stats.openMatches, href: "/matches", tone: "bg-blush" },
+    { label: "שאלונים לבדיקה", value: stats.needsReview, href: "/candidates?status=review", tone: "bg-accent-soft" },
+    { label: "שידוכים שנסגרו השנה", value: stats.engagedThisYear, href: "/reports", tone: "bg-silver" },
   ];
 
   return (
     <>
-      <section className="relative isolate mb-10 overflow-hidden rounded-3xl bg-mist">
-        <Silk thickness={0.16} className="absolute top-0 end-0 -z-10 hidden h-48 w-1/2 sm:block" />
-        <div className="px-6 pt-8 pb-7 sm:px-9 sm:pt-10">
-          <h1 className="display text-4xl sm:text-6xl">שלום, {user.firstName ?? user.name ?? ""}</h1>
-          <p className="mt-3 text-lg text-ink-soft">
+      <section className="mb-10">
+        <div className="relative overflow-hidden rounded-[2rem] bg-wine px-6 py-9 text-cream sm:px-10 sm:py-12">
+          <h1 className="display text-5xl sm:text-7xl">שלום, {user.firstName ?? user.name ?? ""}</h1>
+          <p className="mt-3 text-xl">
             {dueTasks.length === 0 ? "אין משימות דחופות להיום." : dueTasks.length === 1 ? "משימה אחת מחכה לך היום." : `${dueTasks.length} משימות מחכות לך היום.`}
           </p>
           {stats.total > 0 && (
-            <div className="mt-6 flex flex-wrap gap-2">
-              <Link href="/matches/round" className="btn-primary">סבב התאמות</Link>
+            <div className="mt-7 flex flex-wrap gap-2">
+              <Link href="/matches/round" className="btn-apricot">סבב התאמות</Link>
               <NewLinkButton />
             </div>
           )}
+          <Lchaim className="absolute end-8 -bottom-6 hidden w-80 md:block lg:w-96" />
         </div>
         {stats.total > 0 && (
-          <dl className="grid grid-cols-2 gap-px border-t border-white bg-white lg:grid-cols-4">
+          <dl className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
             {numbers.map((n) => (
-              <Link key={n.label} href={n.href} className="flex flex-col-reverse justify-end bg-mist px-6 py-5 hover:bg-accent-soft sm:px-9">
-                <dt className="text-[15px] text-ink-soft">{n.label}</dt>
-                <dd className="text-4xl font-light">{n.value}</dd>
+              <Link key={n.label} href={n.href} className={cn("flex flex-col-reverse justify-end rounded-3xl px-5 py-5 transition-transform hover:-translate-y-1", n.tone)}>
+                <dt className="mt-1 leading-tight">{n.label}</dt>
+                <dd className="display text-6xl">{n.value}</dd>
               </Link>
             ))}
           </dl>
@@ -79,7 +80,7 @@ const DashboardPage = async () => {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.4fr_1fr]">
           <section>
             <div className="mb-3 flex items-baseline justify-between">
-              <h2 className="text-2xl">הצעות בתנועה</h2>
+              <h2 className="text-3xl">הצעות בתנועה</h2>
               <Link href="/matches" className="link inline-flex items-center gap-1">לכל ההצעות <ArrowLeft size={16} aria-hidden="true" /></Link>
             </div>
             {stuck.length > 0 && (
@@ -92,18 +93,18 @@ const DashboardPage = async () => {
                 עוד אין הצעות פתוחות. <Link href="/matches/round" className="link">סבב התאמות</Link> יציע זוגות מתוך המשודכים שלך.
               </p>
             ) : (
-              <ul className="divide-y rounded-2xl border">
+              <ul className="divide-y overflow-hidden rounded-3xl border bg-white">
                 {shown.map((m) => <li key={m.id}><MatchRow match={m} userId={user.id} /></li>)}
               </ul>
             )}
           </section>
           <div className="grid grid-cols-1 content-start gap-10">
             <section>
-              <h2 className="mb-3 text-2xl">משימות קרובות</h2>
+              <h2 className="mb-3 text-3xl">משימות קרובות</h2>
               <TaskList tasks={tasks.slice(0, 5)} />
             </section>
             <section>
-              <h2 className="mb-3 text-2xl">מה חדש</h2>
+              <h2 className="mb-3 text-3xl">מה חדש</h2>
               {notifications.length === 0 ? (
                 <p className="text-ink-soft">כשמשודך ימלא שאלון או ששדכנית תפנה אלייך, זה יופיע כאן.</p>
               ) : (

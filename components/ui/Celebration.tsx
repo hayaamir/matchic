@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-import { Silk } from "./Silk";
+import { Lchaim } from "./Lchaim";
 
 type CelebrationProps = { names: string; onClose: () => void };
 
@@ -15,13 +15,13 @@ export const Celebration = ({ names, onClose }: CelebrationProps) => {
   }, []);
 
   return (
-    <dialog ref={dialog} onClose={onClose} aria-label="מזל טוב" className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none bg-mist text-ink">
-      <div className="relative isolate flex min-h-full flex-col items-center px-5 pt-[50dvh] pb-10 text-center">
-        <Silk className="absolute inset-x-0 top-[4dvh] -z-10 h-[42dvh] w-full" thickness={0.16} />
-        <p className="display text-7xl sm:text-9xl">מזל טוב!</p>
-        <p className="mt-6 text-3xl font-light sm:text-5xl">{names}</p>
-        <p className="mt-4 text-lg text-ink-soft">בשעה טובה ומוצלחת. בזכותך.</p>
-        <button type="button" className="btn-primary mt-10 px-8" onClick={() => dialog.current?.close()}>אמן</button>
+    <dialog ref={dialog} onClose={onClose} aria-label="מזל טוב" className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none bg-wine text-cream">
+      <div className="flex min-h-full flex-col items-center justify-center px-5 py-10 text-center">
+        <Lchaim className="w-[min(90vw,34rem)]" />
+        <p className="display mt-6 text-7xl sm:text-9xl">מזל טוב!</p>
+        <p className="mt-4 font-display text-3xl font-bold text-apricot sm:text-5xl">{names}</p>
+        <p className="mt-4 text-lg">בשעה טובה ומוצלחת. בזכותך.</p>
+        <button type="button" className="btn-apricot mt-8 px-10" onClick={() => dialog.current?.close()}>לחיים, לחיים!</button>
       </div>
     </dialog>
   );

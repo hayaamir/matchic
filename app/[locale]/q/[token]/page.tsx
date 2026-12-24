@@ -28,12 +28,12 @@ const QuestionnairePage = async ({ params }: Props) => {
   const link = await openQuestionnaire(token);
 
   return (
-    <main className="flex min-h-dvh flex-col bg-paper">
+    <main className="flex min-h-dvh flex-col bg-page">
       {link.state === "open" ? (
         <Questionnaire token={token} matchmaker={link.matchmaker} />
       ) : (
         <div className="m-auto max-w-lg px-6 py-16 text-center">
-          <h1 className="font-letter text-4xl font-light sm:text-5xl">{closed[link.state].title}</h1>
+          <h1 className="display text-5xl">{closed[link.state].title}</h1>
           <p className="mt-4 text-lg text-ink-soft">{closed[link.state].text}</p>
         </div>
       )}

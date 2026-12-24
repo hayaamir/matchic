@@ -40,7 +40,7 @@ export const StageControl = ({ id, names, stage, closeReason }: StageControlProp
             aria-pressed={stage === s.value}
             disabled={isPending || stage === s.value}
             onClick={() => move(s.value)}
-            className={cn("min-h-11 rounded-full border px-4 text-[15px] font-medium", stage === s.value ? "border-accent-deep bg-accent-deep text-white" : "bg-white hover:border-accent hover:bg-accent-soft")}
+            className={cn("min-h-11 rounded-full border px-4 text-[15px] font-medium", stage === s.value ? "border-wine bg-wine text-white" : "bg-white hover:border-accent hover:bg-accent-soft")}
           >
             {s.label}
           </button>

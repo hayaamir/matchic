@@ -14,7 +14,7 @@ import { TaskForm } from "@/components/tasks/TaskForm";
 import { TaskList } from "@/components/tasks/TaskList";
 import { StageBadge } from "@/components/ui/Badge";
 import { Portrait } from "@/components/ui/Portrait";
-import { Ribbon } from "@/components/ui/Ribbon";
+import { Still } from "@/components/ui/Still";
 
 export const metadata: Metadata = { title: "הצעה" };
 
@@ -49,11 +49,11 @@ const MatchPage = async ({ params }: Props) => {
         {[woman, man].map((p, i) => (
           <Link key={p.id} href={`/candidates/${p.id}`} style={{ order: i * 2 }} className="flex w-32 shrink-0 flex-col items-center gap-2 text-center hover:text-accent-deep sm:w-44">
             <Portrait name={p.firstName} gender={p.gender} photoId={p.candidateImages[0]?.id} className="size-24 text-4xl sm:size-28" />
-            <b className="text-xl leading-tight font-normal">{p.firstName} {p.lastName}</b>
+            <b className="font-display text-2xl leading-tight font-bold">{p.firstName} {p.lastName}</b>
           </Link>
         ))}
         <div style={{ order: 1 }} className="-mx-6 min-w-0 flex-1 pt-7 text-center sm:-mx-10">
-          <Ribbon className="w-full" />
+          <Still name="cups" className="mx-auto mb-3 h-auto w-28 sm:w-40" />
           <StageBadge stage={match.stage} />
         </div>
       </header>
@@ -69,8 +69,8 @@ const MatchPage = async ({ params }: Props) => {
         <section>
           <h2 className="mb-3 text-2xl">זה מול זו</h2>
           {result && (
-            <div className="mb-5 flex gap-5 rounded-2xl bg-accent-soft p-5">
-              <span className="text-4xl font-light">{result.score}%</span>
+            <div className="mb-5 flex gap-5 rounded-3xl bg-accent-soft p-5">
+              <span className="font-display text-6xl leading-none font-black">{result.score}%</span>
               <MatchReasons criteria={result.criteria} warnings={result.warnings} />
             </div>
           )}

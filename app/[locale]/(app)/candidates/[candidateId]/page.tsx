@@ -52,7 +52,7 @@ const CandidatePage = async ({ params }: Props) => {
       <header className="mb-8 flex flex-wrap items-center gap-5">
         <Portrait name={candidate.firstName} gender={candidate.gender} photoId={candidate.candidateImages[0]?.id} className="size-24 text-4xl" />
         <div className="min-w-0 flex-1">
-          <h1 className="text-4xl break-words">{name}</h1>
+          <h1 className="display text-5xl break-words sm:text-6xl">{name}</h1>
           <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-ink-soft">
             <span>{[ageFrom(candidate.dateOfBirth), candidate.city].filter(Boolean).join(" · ")}</span>
             {candidate.phone && <a href={`tel:${candidate.phone}`} dir="ltr" className="link">{candidate.phone}</a>}
@@ -63,7 +63,7 @@ const CandidatePage = async ({ params }: Props) => {
       </header>
       {isOwner && (
         <div className="no-print mb-9 flex flex-wrap gap-2">
-          <Link href={`/candidates/${candidate.id}/suggestions`} className="btn-rose">מציאת התאמות</Link>
+          <Link href={`/candidates/${candidate.id}/suggestions`} className="btn-primary">מציאת התאמות</Link>
           <Link href={`/network?for=${candidate.id}`} className="btn-line">חיפוש ברשת</Link>
           <Link href={`/candidates/${candidate.id}/edit`} className="btn-line"><Pencil size={16} aria-hidden="true" /> עריכה</Link>
           <ShareButton text={shareText(candidate)} />
@@ -80,7 +80,7 @@ const CandidatePage = async ({ params }: Props) => {
             {matches.length === 0 ? (
               <p className="text-ink-muted">עוד אין הצעות.</p>
             ) : (
-              <ul className="divide-y rounded-2xl border">
+              <ul className="divide-y overflow-hidden rounded-3xl border bg-white">
                 {matches.map((m) => <li key={m.id}><MatchRow match={m} userId={user.id} /></li>)}
               </ul>
             )}

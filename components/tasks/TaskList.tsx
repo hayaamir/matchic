@@ -34,7 +34,7 @@ export const TaskList = ({ tasks }: TaskListProps) => {
   if (tasks.length === 0) return <p className="text-ink-soft">אין משימות פתוחות.</p>;
 
   return (
-    <ul className="divide-y rounded-2xl border">
+    <ul className="divide-y overflow-hidden rounded-3xl border bg-white">
       {tasks.map((task) => {
         const late = task.dueAt && !task.doneAt && daysFromToday(task.dueAt) < 0;
         return (

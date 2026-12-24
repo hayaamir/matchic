@@ -3,11 +3,11 @@ import { labelOf, stageOptions, statusOptions } from "@/lib/labels";
 import type { CandidateStatus, MatchStage } from "@/lib/schema";
 
 const tones = {
-  rose: "bg-accent-soft text-accent-deep",
+  rose: "bg-blush text-ink",
   sage: "bg-sage-soft text-sage",
-  amber: "bg-[#fbf1dc] text-[#7d5a12]",
-  violet: "bg-[#eeebf4] text-[#5f5480]",
-  gray: "bg-[#f1edeb] text-ink-soft",
+  amber: "bg-accent-tint text-ink",
+  violet: "bg-wine text-cream",
+  gray: "bg-silver text-ink",
 };
 
 const statusTone: Record<CandidateStatus, keyof typeof tones> = {
@@ -30,7 +30,7 @@ type BadgeProps = { tone: keyof typeof tones; children: React.ReactNode };
 
 export const Badge = ({ tone, children }: BadgeProps) => {
   return (
-    <span className={cn("inline-flex w-fit rounded-full px-2.5 py-0.5 text-[13px] font-medium whitespace-nowrap", tones[tone])}>
+    <span className={cn("inline-flex w-fit rounded-full px-2.5 py-0.5 text-[13px] font-semibold whitespace-nowrap", tones[tone])}>
       {children}
     </span>
   );

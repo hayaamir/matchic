@@ -2,7 +2,7 @@ import { Link } from "@/i18n/navigation";
 
 export const SiteFooter = () => {
   return (
-    <footer className="border-t">
+    <footer>
       <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-4 px-4 py-8 text-[15px] text-ink-soft sm:px-8">
         <span>© {new Date().getFullYear()} Matchic. כל הזכויות שמורות</span>
         <nav className="flex gap-6" aria-label="קישורי תחתית">

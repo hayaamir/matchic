@@ -22,7 +22,7 @@ export const PrivacyReveal = () => {
 
   return (
     <div className="mx-auto w-full max-w-sm">
-      <div className="rounded-3xl bg-white p-6 shadow-[0_30px_70px_-34px_rgb(70_40_60/0.35)] sm:p-8">
+      <div className="rounded-3xl bg-white p-6 sm:p-8">
         <div className="flex items-center justify-between">
           <Portrait name={approved ? "רחלי" : "?"} gender="female" className="size-20 text-4xl" />
           <span className={cn("inline-flex items-center gap-1.5 text-[15px] font-medium", approved ? "text-sage" : "text-accent-deep")}>
@@ -43,7 +43,7 @@ export const PrivacyReveal = () => {
             </div>
           ))}
         </dl>
-        <button type="button" onClick={() => setApproved((a) => !a)} className={cn("mt-6 w-full", approved ? "btn-line" : "btn-rose")}>
+        <button type="button" onClick={() => setApproved((a) => !a)} className={cn("mt-6 w-full", approved ? "btn-line" : "btn-primary")}>
           {approved ? "לנעול בחזרה" : "לאשר היכרות"}
         </button>
       </div>
