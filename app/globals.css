@@ -1,8 +1,13 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-plex);
-  --font-letter: var(--font-noto-serif);
+  --font-sans: var(--font-assistant);
+  --font-display: var(--font-frank);
+  --color-wine: var(--mc-wine);
+  --color-apricot: var(--mc-apricot);
+  --color-cream: var(--mc-cream);
+  --color-silver: var(--mc-silver);
+  --color-blush: var(--mc-blush);
   --color-accent: var(--mc-accent);
   --color-accent-deep: var(--mc-accent-deep);
   --color-accent-soft: var(--mc-accent-soft);
@@ -12,7 +17,7 @@
   --color-ink-muted: var(--mc-ink-muted);
   --color-line: var(--mc-line);
   --color-paper: var(--mc-paper);
-  --color-mist: var(--mc-mist);
+  --color-page: var(--mc-page);
   --color-sage: var(--mc-sage);
   --color-sage-soft: var(--mc-sage-soft);
   --color-danger: var(--mc-danger);
@@ -21,21 +26,27 @@
 
 :root {
   color-scheme: light;
-  --mc-accent: #c48791;
-  --mc-accent-deep: #984959;
-  --mc-accent-soft: #f9f1f3;
-  --mc-accent-tint: #efdbdf;
-  --mc-ink: #231b27;
-  --mc-ink-soft: #5a5060;
-  --mc-ink-muted: #6e6474;
-  --mc-line: #e8e4e9;
-  --mc-field: #958c9b;
-  --mc-paper: #f8f6f8;
-  --mc-mist: #f4eff3;
-  --mc-sage: #56724f;
-  --mc-sage-soft: #eaf0e8;
-  --mc-danger: #a63a3f;
-  --mc-danger-soft: #fcebeb;
+  /* The table at a l'chaim: wine, apricot, silver and cream. */
+  --mc-wine: #6b0f2b;
+  --mc-apricot: #f4b183;
+  --mc-cream: #ffe7d3;
+  --mc-silver: #dcdfe6;
+  --mc-blush: #efcfd3;
+  --mc-accent: #d98d5c;
+  --mc-accent-deep: #8f1a3c;
+  --mc-accent-soft: #fdeadb;
+  --mc-accent-tint: #f9cfae;
+  --mc-ink: #3a0a1b;
+  --mc-ink-soft: #69434f;
+  --mc-ink-muted: #7a5a63;
+  --mc-line: #ecdccf;
+  --mc-field: #a07f83;
+  --mc-paper: #f9eee3;
+  --mc-page: #fffaf4;
+  --mc-sage: #44653f;
+  --mc-sage-soft: #e6efdf;
+  --mc-danger: #b3261e;
+  --mc-danger-soft: #fde7e3;
 }
 
 @layer base {
@@ -47,16 +58,18 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
-    background: #fff;
+    background: var(--mc-page);
     color: var(--mc-ink);
-    font-family: var(--font-plex), sans-serif;
-    line-height: 1.6;
+    font-family: var(--font-assistant), sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.55;
   }
   h1,
-  h2 {
-    font-weight: 400;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
+  h2,
+  h3 {
+    font-family: var(--font-frank), serif;
+    font-weight: 700;
+    line-height: 1.12;
     text-wrap: balance;
   }
   button,
@@ -78,19 +91,25 @@
   @apply mx-auto w-full max-w-6xl px-4 pt-6 pb-28 sm:px-8 sm:pt-10 lg:pb-16;
 }
 @utility btn {
-  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2 text-[15px] font-medium whitespace-nowrap transition-colors disabled:opacity-55;
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2 text-base font-semibold whitespace-nowrap transition-colors disabled:opacity-55;
 }
 @utility btn-primary {
-  @apply btn bg-ink text-white hover:bg-[#40344a];
+  @apply btn bg-wine text-white hover:bg-accent-deep;
 }
-@utility btn-rose {
-  @apply btn bg-accent-deep text-white hover:bg-[#7f3b4a];
+/* On wine. */
+@utility btn-apricot {
+  @apply btn bg-apricot text-ink hover:bg-cream;
 }
-/* Large, light headings. */
+/* Heavy Hebrew serif, for headings and numbers. */
 @utility display {
-  font-weight: 300;
-  line-height: 1.06;
-  letter-spacing: -0.025em;
+  font-family: var(--font-frank), serif;
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+/* A wide coloured field with round corners, the building block of the public pages. */
+@utility field {
+  @apply relative mx-2 overflow-hidden rounded-[2rem] sm:mx-4 sm:rounded-[2.75rem];
 }
 @utility btn-line {
   @apply btn border bg-white text-ink hover:border-accent hover:bg-accent-soft;
@@ -102,26 +121,65 @@
   @apply btn border border-danger/30 bg-white text-danger hover:bg-danger-soft;
 }
 @utility panel {
-  @apply rounded-2xl border bg-white p-5 sm:p-6;
+  @apply rounded-3xl border bg-white p-5 sm:p-6;
 }
 @utility control {
-  @apply block min-h-11 w-full rounded-xl border border-[var(--mc-field)] bg-white px-3.5 py-2 text-base text-ink placeholder:text-ink-muted focus:border-accent-deep focus:outline-none focus:ring-3 focus:ring-accent-soft aria-invalid:border-danger;
+  @apply block min-h-11 w-full rounded-2xl border border-[var(--mc-field)] bg-white px-3.5 py-2 text-base text-ink placeholder:text-ink-muted focus:border-accent-deep focus:outline-none focus:ring-3 focus:ring-accent-soft aria-invalid:border-danger;
 }
 @utility chip {
   @apply inline-flex items-center gap-1 rounded-full bg-paper px-2.5 py-0.5 text-[13px] text-ink-soft;
 }
 @utility link {
-  @apply font-medium text-accent-deep underline-offset-4 hover:underline;
+  @apply font-semibold text-accent-deep underline-offset-4 hover:underline;
 }
 
-.ribbon-path {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-  animation: draw 1.6s cubic-bezier(0.6, 0, 0.2, 1) both;
+/* Two cups meet, and a spark jumps between them. */
+.cup-start,
+.cup-end {
+  animation: clink 1.5s cubic-bezier(0.5, 0, 0.3, 1) 0.15s both;
 }
-@keyframes draw {
+.cup-start {
+  --away: -13%;
+  --tilt: -9deg;
+}
+.cup-end {
+  --away: 13%;
+  --tilt: 9deg;
+}
+@keyframes clink {
+  0% {
+    opacity: 0;
+    transform: translate(var(--away), 5%) rotate(var(--tilt));
+  }
+  25% {
+    opacity: 1;
+  }
+  55% {
+    transform: none;
+  }
+  68% {
+    transform: translateX(calc(var(--away) * 0.16)) rotate(calc(var(--tilt) * 0.22));
+  }
+  84%,
+  100% {
+    transform: none;
+  }
+}
+.spark {
+  stroke-dasharray: 1;
+  animation: spark 0.6s ease-out 0.95s both;
+}
+@keyframes spark {
   from {
+    opacity: 0;
     stroke-dashoffset: 1;
+  }
+  40% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    stroke-dashoffset: 0;
   }
 }
 
@@ -150,7 +208,7 @@ dialog {
   margin: auto;
 }
 dialog::backdrop {
-  background: rgb(35 27 39 / 0.4);
+  background: rgb(58 10 27 / 0.5);
 }
 
 @media (prefers-reduced-motion: reduce) {

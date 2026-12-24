@@ -25,7 +25,7 @@ export const PrintButton = () => {
 export const ReviewBanner = ({ id }: { id: string }) => {
   const { isPending, run } = useAction();
   return (
-    <div className="no-print mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#fbf1dc] px-5 py-4">
+    <div className="no-print mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-accent-soft px-5 py-4">
       <p>הכרטיס הגיע משאלון. כדאי לעבור על הפרטים לפני שמציעים.</p>
       <button type="button" className="btn-primary" disabled={isPending} onClick={() => run(() => patchCandidateAction(id, { needsReview: false }), () => toast.success("הכרטיס אושר"))}>
         <Check size={18} aria-hidden="true" /> עברתי, הכול תקין

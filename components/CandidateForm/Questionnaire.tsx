@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import { Link } from "@/i18n/navigation";
 import { shrinkPhoto } from "@/lib/shrinkPhoto";
 import { markOpenedAction, submitQuestionnaireAction } from "@/lib/actions/questionnaires.actions";
-import { Ribbon } from "@/components/ui/Ribbon";
+import { Still } from "@/components/ui/Still";
 import { useAction } from "@/components/ui/useAction";
 import { CheckField } from "./fields";
 import { LetterIntro } from "./LetterIntro";
@@ -99,16 +99,18 @@ export const Questionnaire = ({ token, matchmaker }: QuestionnaireProps) => {
   if (done)
     return (
       <div role="status" className="m-auto flex max-w-lg flex-col items-center px-6 py-16 text-center">
-        <Ribbon className="w-32" />
-        <h1 className="mt-8 font-letter text-4xl font-light sm:text-5xl">תודה, השאלון נשלח</h1>
+        <Still name="letter" className="h-auto w-56" />
+        <h1 className="mt-8 display text-5xl sm:text-6xl">תודה, השאלון נשלח</h1>
         <p className="mt-3 text-lg text-ink-soft">{matchmaker} תעבור עליו ותחזור אליכם. שיהיה בשעה טובה!</p>
       </div>
     );
 
   if (step === intro)
     return (
-      <div className="m-auto w-full max-w-xl px-6 py-14">
-        <LetterIntro matchmaker={matchmaker} steps={sections.length + 1} onStart={() => go(0)} />
+      <div className="flex flex-1 bg-apricot">
+        <div className="m-auto w-full max-w-xl px-6 py-10">
+          <LetterIntro matchmaker={matchmaker} steps={sections.length + 1} onStart={() => go(0)} />
+        </div>
       </div>
     );
 
@@ -124,10 +126,10 @@ export const Questionnaire = ({ token, matchmaker }: QuestionnaireProps) => {
         else void next();
       }}
     >
-      <progress value={step + 1} max={sections.length + 1} aria-label="התקדמות בשאלון" className="block h-1 w-full [&::-moz-progress-bar]:bg-accent [&::-webkit-progress-bar]:bg-accent-tint [&::-webkit-progress-value]:bg-accent-deep [&::-webkit-progress-value]:transition-all" />
+      <progress value={step + 1} max={sections.length + 1} aria-label="התקדמות בשאלון" className="block h-2 w-full [&::-moz-progress-bar]:bg-wine [&::-webkit-progress-bar]:bg-accent-tint [&::-webkit-progress-value]:bg-wine [&::-webkit-progress-value]:transition-all" />
       <div className="mx-auto w-full max-w-xl flex-1 px-6 pt-10 pb-12 sm:pt-16">
       <p className="text-[15px] text-ink-soft">שלב {step + 1} מתוך {sections.length + 1}</p>
-      <h1 ref={heading} tabIndex={-1} className="mt-2 mb-2 font-letter text-4xl font-light outline-none sm:text-5xl">{isLast ? "תמונות ושליחה" : current.title}</h1>
+      <h1 ref={heading} tabIndex={-1} className="mt-2 mb-2 display text-5xl outline-none sm:text-6xl">{isLast ? "תמונות ושליחה" : current.title}</h1>
       {step === 0 && <p className="mb-6 text-ink-soft">השאלון מגיע רק אל {matchmaker}. חובה למלא רק את השדות שמסומנים בכוכבית.</p>}
       {!isLast && current.text && <p className="mb-6 text-ink-soft">{current.text}</p>}
 
@@ -165,9 +167,9 @@ export const Questionnaire = ({ token, matchmaker }: QuestionnaireProps) => {
       </div>
 
       </div>
-      <div className="sticky bottom-0 border-t bg-paper pb-[env(safe-area-inset-bottom)]">
+      <div className="sticky bottom-0 border-t bg-page pb-[env(safe-area-inset-bottom)]">
         <div className="mx-auto flex w-full max-w-xl items-center gap-2 px-6 py-3">
-          <button className="btn-rose min-h-13 flex-1 text-lg sm:flex-none sm:px-12" disabled={isPending}>{isPending ? "שולחים…" : isLast ? "שליחת השאלון" : "המשך"}</button>
+          <button className="btn-primary min-h-13 flex-1 text-lg sm:flex-none sm:px-12" disabled={isPending}>{isPending ? "שולחים…" : isLast ? "שליחת השאלון" : "המשך"}</button>
           <button type="button" className="btn-quiet min-h-13" onClick={() => go(step - 1)}>חזרה</button>
         </div>
       </div>

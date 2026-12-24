@@ -56,7 +56,7 @@ export const LinkList = ({ links }: LinkListProps) => {
         }}
       >
         <input value={label} onChange={(e) => setLabel(e.target.value)} maxLength={80} aria-label="למי הקישור" placeholder="למי הקישור? למשל: שירה" className="control min-w-48 flex-1" />
-        <button className="btn-rose" disabled={isPending}>יצירת קישור</button>
+        <button className="btn-primary" disabled={isPending}>יצירת קישור</button>
       </form>
 
       {links.length === 0 && <p className="text-ink-soft">עוד לא יצרת קישורים.</p>}

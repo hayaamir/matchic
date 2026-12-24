@@ -126,13 +126,13 @@ export const CandidateBrowser = ({ candidates, initialStatus }: CandidateBrowser
 
       <p role="status" className="sr-only">{shown.length} תוצאות</p>
       {shown.length === 0 && <p className="mt-8 rounded-2xl bg-paper p-6 text-ink-soft">אין משודכים שמתאימים לחיפוש. נסי להסיר חלק מהסינון.</p>}
-      <ul className="mt-5 divide-y border-y">
+      <ul className="mt-5 divide-y overflow-hidden rounded-3xl border bg-white">
         {shown.map((c) => (
           <li key={c.id}>
-            <Link href={`/candidates/${c.id}`} className="grid grid-cols-[auto_1fr_auto] items-center gap-x-4 px-2 py-3.5 hover:bg-paper md:grid-cols-[auto_1.3fr_1.6fr_1fr_auto]">
+            <Link href={`/candidates/${c.id}`} className="grid grid-cols-[auto_1fr_auto] items-center gap-x-4 px-4 py-3.5 hover:bg-paper md:grid-cols-[auto_1.3fr_1.6fr_1fr_auto]">
               <Portrait name={c.firstName} gender={c.gender} photoId={c.photoId} className="size-14" />
               <span className="min-w-0">
-                <b className="block truncate font-medium text-[17px]">{c.firstName} {c.lastName}</b>
+                <b className="block truncate font-display text-xl font-bold">{c.firstName} {c.lastName}</b>
                 <span className="block truncate text-[15px] text-ink-soft">{[ageFrom(c.dateOfBirth), c.city].filter(Boolean).join(" · ")}</span>
               </span>
               <span className="hidden min-w-0 text-[15px] text-ink-soft md:block">

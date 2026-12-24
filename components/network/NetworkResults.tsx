@@ -33,7 +33,7 @@ export const NetworkResults = ({ results, onBehalfOf }: NetworkResultsProps) => 
             </div>
             <MatchReasons criteria={r.criteria} />
             <div className="flex items-center gap-4 md:flex-col md:items-end md:gap-2">
-              <span className="text-3xl font-light">{r.score}%</span>
+              <span className="text-3xl font-display font-bold">{r.score}%</span>
               {r.requestStatus ? (
                 <Badge tone={r.requestStatus === "declined" ? "gray" : "amber"}>{r.requestStatus === "declined" ? "לא אושר" : "הבקשה נשלחה"}</Badge>
               ) : (
@@ -55,7 +55,7 @@ export const NetworkResults = ({ results, onBehalfOf }: NetworkResultsProps) => 
         <div className="mt-5 flex gap-2">
           <button
             type="button"
-            className="btn-rose"
+            className="btn-primary"
             disabled={isPending}
             onClick={() => target && run(() => requestShareAction({ candidateId: target, onBehalfOfId: onBehalfOf.id, message }), () => {
               dialog.current?.close();

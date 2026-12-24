@@ -3,14 +3,15 @@ import { ArrowLeft } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { getCurrentUser } from "@/lib/dal/session/getCurrentUser.dal";
 import { ContactForm } from "@/components/landing/ContactForm";
-import { HeroPair } from "@/components/landing/HeroPair";
 import { Journey } from "@/components/landing/Journey";
 import { MatchGame } from "@/components/landing/MatchGame";
 import { PasteDemo } from "@/components/landing/PasteDemo";
 import { PrivacyReveal } from "@/components/landing/PrivacyReveal";
 import { QuestionnairePreview } from "@/components/landing/QuestionnairePreview";
 import { SiteFooter } from "@/components/landing/SiteFooter";
-import { Silk } from "@/components/ui/Silk";
+import { Lchaim } from "@/components/ui/Lchaim";
+import { Logo } from "@/components/ui/Logo";
+import { Still } from "@/components/ui/Still";
 
 const questions = [
   { q: "אני לא טכנולוגית. אסתדר?", a: "אם את שולחת הודעות בוואטסאפ, כן. מדביקים כרטיס, והפרטים מסתדרים לבד. הכול בעברית, בכתב גדול, ועובד מהטלפון." },
@@ -26,60 +27,60 @@ const Home = async () => {
 
   return (
     <div className="overflow-x-clip">
-      <header className="mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-5 sm:px-10">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/Matchic.png" alt="Matchic" width={138} height={46} />
-        <Link href={user ? "/dashboard" : "/login"} className="btn-line">{user ? "לאזור שלי" : "כניסה לשדכניות"}</Link>
-      </header>
-
       <main>
-        <section className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-5 pt-8 pb-20 sm:px-10 lg:min-h-[calc(100svh-6rem)] lg:grid-cols-[1.05fr_1fr] lg:gap-6 lg:pt-0">
-          <div>
-            <h1 className="display text-[clamp(3.1rem,6.6vw,6.1rem)]">
-              <span className="block">הזיווג משמיים.</span>
-              <span className="block">הסדר אצלך.</span>
-            </h1>
-            <p className="mt-7 max-w-lg text-lg text-pretty leading-relaxed text-ink-soft sm:text-xl">
-              מערכת העבודה של השדכנית. המשודכים, ההצעות והבירורים במקום אחד, עם התאמות מוסברות ופרטיות מלאה.
+        <section className="field mt-2 flex flex-col bg-wine text-cream sm:mt-4 lg:min-h-[calc(100svh-2rem)]">
+          <header className="flex items-center justify-between px-5 pt-5 sm:px-10 sm:pt-7">
+            <Logo />
+            <Link href={user ? "/dashboard" : "/login"} className="btn border border-cream/40 text-cream hover:bg-white/12">{user ? "לאזור שלי" : "כניסה לשדכניות"}</Link>
+          </header>
+          <h1 className="display mt-9 px-4 text-center text-[clamp(4.4rem,13.5vw,12.5rem)] sm:mt-4">נגיד לחיים?</h1>
+          <div className="mt-auto grid items-end gap-x-8 px-6 pb-8 sm:px-10 sm:pb-11 lg:grid-cols-[1fr_minmax(0,40rem)_1fr]">
+            <p className="mx-auto mt-5 max-w-md text-center text-lg text-pretty sm:text-xl lg:mx-0 lg:mt-0 lg:text-start">
+              מערכת העבודה של השדכנית. המשודכים, ההצעות והבירורים במקום אחד, מהרעיון הראשון ועד הלחיים.
             </p>
-            <div className="mt-9 flex flex-wrap items-center gap-2">
-              <Link href={start.href} className="btn-primary min-h-13 px-8 text-base">
-                {start.label} <ArrowLeft size={18} aria-hidden="true" />
+            <Lchaim className="mx-auto w-full max-w-[40rem] max-lg:order-3 max-lg:mt-10 lg:-mt-6" />
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-2 lg:mt-0 lg:flex-col lg:items-end">
+              <Link href={start.href} className="btn-apricot min-h-14 px-8 text-lg">
+                {start.label} <ArrowLeft size={20} aria-hidden="true" />
               </Link>
-              <a href="#try" className="btn-quiet min-h-13 px-5 text-base">לנסות בלי הרשמה</a>
+              <a href="#try" className="btn min-h-13 text-cream hover:bg-white/12">לנסות בלי הרשמה</a>
             </div>
           </div>
-          <HeroPair />
         </section>
 
-        <section id="try" className="scroll-mt-4 bg-mist py-24 sm:py-32">
-          <div className="mx-auto max-w-5xl px-3 sm:px-8">
-            <div className="mx-auto mb-14 max-w-2xl px-2 text-center">
-              <h2 className="display text-5xl sm:text-6xl">נו, מי עם מי?</h2>
-              <p className="mt-5 text-lg text-ink-soft">
-                שלוש בחורות, שלושה בחורים. האנשים מומצאים, הציון וההסבר מגיעים ממנוע ההתאמות האמיתי.
-              </p>
+        <section id="try" className="mx-auto max-w-5xl scroll-mt-4 px-3 py-20 sm:px-8 sm:py-28">
+          <div className="mx-auto mb-12 max-w-2xl px-2 text-center">
+            <h2 className="display text-6xl sm:text-8xl">נו, מי עם מי?</h2>
+            <p className="mt-5 text-lg text-ink-soft">
+              שלוש בחורות, שלושה בחורים. האנשים מומצאים, הציון וההסבר מגיעים ממנוע ההתאמות האמיתי.
+            </p>
+          </div>
+          <MatchGame />
+        </section>
+
+        <section className="field bg-apricot px-5 py-14 sm:px-10 sm:py-20">
+          <div className="mx-auto max-w-6xl">
+            <div className="mb-10 grid items-center gap-6 lg:grid-cols-[1.5fr_1fr]">
+              <div>
+                <h2 className="display text-5xl sm:text-7xl">הכרטיס מהוואטסאפ מסתדר לבד</h2>
+                <p className="mt-5 max-w-xl text-lg">
+                  מדביקים את ההודעה, והפרטים נכנסים לשדות הנכונים. אפשר לנסות גם עם טקסט משלך: הוא נשאר בדפדפן ולא נשלח לשום מקום.
+                </p>
+              </div>
+              <Still name="cards" className="mx-auto h-auto w-56 sm:w-80" />
             </div>
-            <MatchGame />
+            <PasteDemo />
           </div>
         </section>
 
-        <section className="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
-          <h2 className="display max-w-2xl text-4xl sm:text-6xl">הכרטיס מהוואטסאפ מסתדר לבד</h2>
-          <p className="mt-5 mb-12 max-w-xl text-lg text-ink-soft">
-            מדביקים את ההודעה, והפרטים נכנסים לשדות הנכונים. אפשר לנסות גם עם טקסט משלך: הוא נשאר בדפדפן ולא נשלח לשום מקום.
-          </p>
-          <PasteDemo />
-        </section>
-
-        <section className="bg-accent-soft py-24 sm:py-32">
-          <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-2">
+        <section className="field mt-2 bg-blush px-5 py-14 sm:mt-4 sm:px-10 sm:py-20">
+          <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
             <div>
-              <h2 className="display text-4xl sm:text-6xl">או שהמשודך ממלא, והכרטיס אצלך</h2>
-              <p className="mt-6 max-w-lg text-lg text-ink-soft">
-                את שולחת קישור אישי בוואטסאפ. המשודך מקבל שאלון נקי בשם שלך, ממלא מהטלפון בלי להירשם, ולא רואה את המערכת עצמה.
+              <h2 className="display text-5xl sm:text-7xl">או שהמשודך ממלא, והכרטיס אצלך</h2>
+              <p className="mt-6 max-w-lg text-lg">
+                את שולחת קישור אישי בוואטסאפ. המשודך מקבל מכתב בשם שלך, ממלא מהטלפון בלי להירשם, ולא רואה את המערכת עצמה.
               </p>
-              <p className="mt-4 max-w-lg text-lg text-ink-soft">
+              <p className="mt-4 max-w-lg text-lg">
                 כשהוא מסיים מחכה לך כרטיס מלא, עם תמונות ואנשי קשר לבירורים. את עוברת עליו ומאשרת.
               </p>
             </div>
@@ -87,19 +88,19 @@ const Home = async () => {
           </div>
         </section>
 
-        <section className="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
-          <h2 className="display mb-16 max-w-3xl text-4xl sm:text-6xl">חוט אחד, מהרעיון עד החופה</h2>
+        <section className="mx-auto max-w-7xl px-4 py-20 sm:px-8 sm:py-28">
+          <h2 className="display mb-10 max-w-3xl px-1 text-5xl sm:text-7xl">מהרעיון של הלילה ועד הלחיים</h2>
           <Journey />
         </section>
 
-        <section className="bg-mist py-24 sm:py-32">
-          <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-2">
+        <section className="field bg-silver px-5 py-14 sm:px-10 sm:py-20">
+          <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
             <div>
-              <h2 className="display text-4xl sm:text-6xl">שם של בחורה לא מסתובב סתם</h2>
-              <p className="mt-6 max-w-lg text-lg text-ink-soft">
+              <h2 className="display text-5xl sm:text-7xl">שם של בחורה לא מסתובב סתם</h2>
+              <p className="mt-6 max-w-lg text-lg">
                 לפעמים הצד השני נמצא אצל שדכנית אחרת. מחפשים גם שם, ורואים פרופיל אנונימי. השם, הטלפון והתמונות נפתחים רק אחרי שהשדכנית שמכירה אותה אישרה.
               </p>
-              <p className="mt-4 max-w-lg text-lg text-ink-soft">
+              <p className="mt-4 max-w-lg text-lg">
                 ההערות הפרטיות שלך לא עוברות לאף אחת, גם אחרי אישור.
               </p>
             </div>
@@ -107,14 +108,14 @@ const Home = async () => {
           </div>
         </section>
 
-        <section className="mx-auto grid max-w-6xl gap-10 px-5 py-24 sm:px-8 sm:py-32 lg:grid-cols-[1fr_1.7fr]">
-          <h2 className="display text-4xl sm:text-5xl">מה ששואלות אותנו</h2>
+        <section className="mx-auto grid max-w-6xl gap-8 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[1fr_1.7fr]">
+          <h2 className="display text-5xl sm:text-6xl">מה ששואלות אותנו</h2>
           <div className="divide-y border-y">
             {questions.map(({ q, a }) => (
               <details key={q} className="group py-5">
-                <summary className="flex list-none items-center justify-between gap-4 text-xl [&::-webkit-details-marker]:hidden">
+                <summary className="flex list-none items-center justify-between gap-4 font-display text-2xl font-bold [&::-webkit-details-marker]:hidden">
                   {q}
-                  <span aria-hidden="true" className="text-3xl leading-none font-light text-accent-deep transition-transform group-open:rotate-45">+</span>
+                  <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center rounded-full bg-accent-tint font-sans text-2xl leading-none transition-transform group-open:rotate-45">+</span>
                 </summary>
                 <p className="mt-3 max-w-2xl text-lg text-ink-soft">{a}</p>
               </details>
@@ -122,22 +123,25 @@ const Home = async () => {
           </div>
         </section>
 
-        <section id="contact" className="border-t">
-          <div className="mx-auto grid max-w-6xl gap-10 px-5 py-24 sm:px-8 lg:grid-cols-2">
+        <section id="contact" className="field bg-paper px-5 py-14 sm:px-10 sm:py-20">
+          <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2">
             <div>
-              <h2 className="display text-4xl sm:text-5xl">רוצה לשאול לפני?</h2>
-              <p className="mt-4 text-lg text-ink-soft">כתבי כמה מילים ואיך נוח לך שנחזור אלייך.</p>
+              <h2 className="display text-5xl sm:text-7xl">רוצה לשאול לפני?</h2>
+              <p className="mt-4 text-lg">כתבי כמה מילים ואיך נוח לך שנחזור אלייך.</p>
+              <Still name="phones" className="mt-6 h-auto w-52 sm:w-72" />
             </div>
             <ContactForm />
           </div>
         </section>
 
-        <section className="relative isolate overflow-hidden bg-mist px-5 pt-24 pb-72 text-center sm:pt-32 sm:pb-80">
-          <Silk className="absolute inset-x-0 bottom-0 -z-10 h-72 w-full sm:h-80" thickness={0.2} />
-          <h2 className="display mx-auto max-w-4xl text-5xl sm:text-7xl">מישהו מחכה שתחשבי עליו</h2>
-          <Link href={start.href} className="btn-primary mt-10 min-h-13 px-9 text-lg">
-            {start.label} <ArrowLeft size={18} aria-hidden="true" />
-          </Link>
+        <section className="field mt-2 grid items-center gap-8 bg-wine px-6 py-14 text-center text-cream sm:mt-4 sm:px-14 sm:py-20 lg:grid-cols-[1.3fr_1fr] lg:text-start">
+          <div>
+            <h2 className="display text-6xl sm:text-8xl">מישהו מחכה שתחשבי עליו</h2>
+            <Link href={start.href} className="btn-apricot mt-9 min-h-14 px-9 text-lg">
+              {start.label} <ArrowLeft size={20} aria-hidden="true" />
+            </Link>
+          </div>
+          <Still name="chuppah" className="mx-auto h-auto w-full max-w-md" />
         </section>
       </main>
       <SiteFooter />

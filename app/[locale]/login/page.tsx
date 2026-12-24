@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { getCurrentUser } from "@/lib/dal/session/getCurrentUser.dal";
 import { AuthForm } from "@/components/auth/AuthForm";
-import { Silk } from "@/components/ui/Silk";
+import { Lchaim } from "@/components/ui/Lchaim";
 
 export const metadata: Metadata = { title: "כניסה" };
 
@@ -25,9 +25,9 @@ const Login = async ({ searchParams }: Props) => {
           <AuthForm initialMode={mode === "register" ? "register" : "login"} />
         </div>
       </div>
-      <aside className="relative isolate hidden flex-col justify-end overflow-hidden bg-mist p-16 lg:flex">
-        <Silk className="absolute inset-x-0 top-0 -z-10 h-3/4 w-full" />
-        <p className="display max-w-lg text-5xl leading-tight">
+      <aside className="m-3 hidden flex-col items-center justify-center gap-10 rounded-[2.75rem] bg-wine p-12 text-center text-cream lg:flex">
+        <Lchaim className="w-full max-w-xl" />
+        <p className="max-w-lg font-display text-4xl leading-tight font-bold">
           עוד יישמע… קול ששון וקול שמחה, קול חתן וקול כלה.
         </p>
       </aside>

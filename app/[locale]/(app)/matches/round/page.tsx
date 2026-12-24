@@ -10,7 +10,7 @@ import { MatchReasons } from "@/components/matches/MatchReasons";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Portrait } from "@/components/ui/Portrait";
-import { Ribbon } from "@/components/ui/Ribbon";
+import { Still } from "@/components/ui/Still";
 
 export const metadata: Metadata = { title: "סבב התאמות" };
 
@@ -41,8 +41,8 @@ const RoundPage = async () => {
                   </Link>
                 ))}
                 <div style={{ order: 1 }} className="-mx-6 flex-1 pt-5 text-center">
-                  <Ribbon className="w-full" />
-                  <span className="text-2xl font-normal">{result.score}%</span>
+                  <Still name="cups" className="mx-auto h-auto w-24" />
+                  <span className="font-display text-3xl font-black">{result.score}%</span>
                 </div>
               </div>
               <div className="mt-4 flex-1 border-t pt-4"><MatchReasons criteria={result.criteria} warnings={result.warnings} /></div>

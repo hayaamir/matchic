@@ -10,8 +10,8 @@ const manifest = (): MetadataRoute.Manifest => ({
   start_url: "/he/dashboard",
   scope: "/he",
   display: "standalone",
-  background_color: "#ffffff",
-  theme_color: "#ffffff",
+  background_color: "#fffaf4",
+  theme_color: "#6b0f2b",
   icons: [
     { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
     { src: "/icon-512.png", sizes: "512x512", type: "image/png" },

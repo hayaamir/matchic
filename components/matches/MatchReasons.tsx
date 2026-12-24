@@ -17,7 +17,7 @@ export const MatchReasons = ({ criteria, warnings = [] }: MatchReasonsProps) => 
       {good.length > 0 && <p className="text-sage"><b>מתאים:</b> {names(good)}</p>}
       {partial.length > 0 && <p className="text-ink-soft"><b>חלקי:</b> {names(partial)}</p>}
       {poor.length > 0 && <p className="text-danger"><b>פחות מתאים:</b> {names(poor)}</p>}
-      {warnings.map((w) => <p key={w} className="text-[#7d5a12]"><b>לברר:</b> {w}</p>)}
+      {warnings.map((w) => <p key={w} className="text-accent-deep"><b>לברר:</b> {w}</p>)}
       {missing.length > 0 && <p className="text-ink-muted">חסר מידע: {names(missing)}</p>}
     </div>
   );

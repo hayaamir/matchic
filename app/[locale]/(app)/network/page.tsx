@@ -52,7 +52,7 @@ const NetworkPage = async ({ searchParams }: Props) => {
               <option value="" disabled>עבור מי לחפש?</option>
               {candidates.map((c) => <option key={c.id} value={c.id}>{c.firstName} {c.lastName}</option>)}
             </select>
-            <button className="btn-rose">חיפוש</button>
+            <button className="btn-primary">חיפוש</button>
           </form>
         )}
         {!allowed && <p role="alert" className="mt-4 text-danger">הגעת למכסת החיפושים לשעה הזאת. אפשר להמשיך עוד מעט.</p>}

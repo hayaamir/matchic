@@ -52,7 +52,7 @@ export const RequestLists = ({ incoming, outgoing }: RequestListsProps) => {
                 {r.message && <p className="mt-2 break-words whitespace-pre-line">״{r.message}״</p>}
                 <p className="mt-2 text-[15px] text-ink-soft">באישור, הפרופיל המלא של {r.candidate.firstName} ייפתח ל{r.requester.name}, כולל טלפון ותמונות. ההערות הפרטיות שלך יישארו אצלך.</p>
                 <div className="mt-4 flex gap-2">
-                  <button type="button" className="btn-rose" disabled={isPending} onClick={() => run(() => answerShareAction(r.id, true), (res) => { toast.success("אושר. נפתחה הצעה משותפת"); if (res.id) router.push(`/matches/${res.id}`); })}>אישור ופתיחת הצעה</button>
+                  <button type="button" className="btn-primary" disabled={isPending} onClick={() => run(() => answerShareAction(r.id, true), (res) => { toast.success("אושר. נפתחה הצעה משותפת"); if (res.id) router.push(`/matches/${res.id}`); })}>אישור ופתיחת הצעה</button>
                   <button type="button" className="btn-line" disabled={isPending} onClick={() => run(() => answerShareAction(r.id, false), () => toast.success("התשובה נשלחה"))}>לא מתאים</button>
                 </div>
               </li>
@@ -63,7 +63,7 @@ export const RequestLists = ({ incoming, outgoing }: RequestListsProps) => {
       {shared.length > 0 && (
         <section className="mt-10">
           <h2 className="mb-3 text-2xl">מי רואה את המשודכים שלך</h2>
-          <ul className="divide-y rounded-2xl border">
+          <ul className="divide-y overflow-hidden rounded-3xl border bg-white">
             {shared.map((r) => (
               <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-2">
                 <span>
@@ -78,7 +78,7 @@ export const RequestLists = ({ incoming, outgoing }: RequestListsProps) => {
       {outgoing.length > 0 && (
         <section className="mt-10">
           <h2 className="mb-3 text-2xl">בקשות ששלחת</h2>
-          <ul className="divide-y rounded-2xl border">
+          <ul className="divide-y overflow-hidden rounded-3xl border bg-white">
             {outgoing.map((r) => (
               <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
                 <span>

@@ -83,9 +83,13 @@ Keep both in sync when changing data shapes.
 
 Two audiences, two voices. The app and the landing page are for matchmakers only. The questionnaire (`app/[locale]/q/[token]`) is a personal letter from one matchmaker to one candidate: no app header, one short step at a time, built for a phone.
 
-White and mist surfaces, aubergine ink, and the rose of the logo as the only accent (tokens in `app/globals.css`). Headings are light: `display` (IBM Plex Sans Hebrew 300) in the app, `font-letter` (Noto Serif Hebrew) in the questionnaire. No bold display type, no dark sections.
+The line is "נגיד לחיים?": bold colour fields, heavy Hebrew serif, and one shiny object at a time. Tokens are in `app/globals.css`. Wine is the brand colour (hero, header, primary button). Apricot is the action on wine (`btn-apricot`) and the main second colour, then cream, blush and silver. The page itself is warm ivory (`page`), lists and forms are white. Big blocks use `field`.
 
-The ribbon of the logo is used sparingly. `components/ui/Silk.tsx` draws it as pale satin with WebGL (shader in `silkShader.ts`), `Ribbon.tsx` is the small SVG version. Silk pauses off screen and stands still for visitors who prefer reduced motion. The landing demos (`components/landing/`) run the real `lib/matching.ts` and `lib/parseResume.ts` in the browser, so keep both free of server code.
+Headings are Frank Ruhl Libre: `display` (900) for big titles and numbers, plain `h1`-`h3` are 700. Everything else is Assistant.
+
+The sign of the product is two cups that meet: `components/ui/Lchaim.tsx` (animated, stands still for visitors who prefer reduced motion). `components/ui/Still.tsx` shows the other objects (cards, letter, phones, chuppah). They are ready-made pictures in `public/objects/`, so no 3D code reaches the browser. The pictures are decoration and have an empty `alt`.
+
+The landing demos (`components/landing/`) run the real `lib/matching.ts` and `lib/parseResume.ts` in the browser, so keep both free of server code.
 
 ### Security headers
 

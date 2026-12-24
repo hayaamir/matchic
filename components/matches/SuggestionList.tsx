@@ -50,7 +50,7 @@ export const SuggestionList = ({ candidateId, suggestions }: SuggestionListProps
           <button type="button" className="btn-quiet justify-self-start" onClick={() => setWeights(defaultWeights)}>חזרה לברירת המחדל</button>
         </div>
       </details>
-      <ol className="divide-y border-y">
+      <ol className="divide-y rounded-3xl border bg-white px-5">
         {ranked.map(({ candidate: c, result, score }) => (
           <li key={c.id} className="grid grid-cols-[auto_1fr] items-start gap-x-4 gap-y-3 py-5 md:grid-cols-[auto_1fr_1.3fr_auto]">
             <Portrait name={c.firstName} gender={c.gender} photoId={c.candidateImages[0]?.id} className="size-16" />
@@ -61,7 +61,7 @@ export const SuggestionList = ({ candidateId, suggestions }: SuggestionListProps
             </div>
             <div className="max-md:col-span-2"><MatchReasons criteria={result.criteria} warnings={result.warnings} /></div>
             <div className="flex items-center gap-4 max-md:col-span-2 md:flex-col md:items-end md:gap-2">
-              <span className="text-3xl font-light">{score}%</span>
+              <span className="text-3xl font-display font-black">{score}%</span>
               <button type="button" className="btn-primary" disabled={isPending} onClick={() => run(() => createMatchAction(candidateId, c.id), (r) => { toast.success("ההצעה נפתחה"); router.push(`/matches/${r.id}`); })}>
                 פתיחת הצעה
               </button>
